@@ -34,6 +34,7 @@ function Visor3D({ plano }) {
     const [soporta, setSoporta] = useState(hayWebGL);
     const [vista, setVista] = useState("3d");
     const [arrastrando, setArrastrando] = useState("");
+    const [calidad, setCalidad] = useState("auto");
 
     // Lee qué categoría se está arrastrando (lo marca kit/arrastre.js en <body>)
     useEffect(() => {
@@ -61,9 +62,18 @@ function Visor3D({ plano }) {
                 <div className="visor-3d">
                     <RespaldoSiFalla alFallar={() => setSoporta(false)}>
                         <Suspense fallback={<p className="visor-cargando">Preparando el visor...</p>}>
-                            <Escena3D nave={nave} arrastrando={arrastrando} />
+                            <Escena3D nave={nave} arrastrando={arrastrando} calidad={calidad} />
                         </Suspense>
                     </RespaldoSiFalla>
+                    <label className="visor-calidad">
+                        Calidad
+                        <select value={calidad} onChange={(e) => setCalidad(e.target.value)}>
+                            <option value="auto">Auto</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </label>
                     <p className="visor-ayuda">Arrastra para girar · rueda para acercar</p>
                 </div>
             ) : (

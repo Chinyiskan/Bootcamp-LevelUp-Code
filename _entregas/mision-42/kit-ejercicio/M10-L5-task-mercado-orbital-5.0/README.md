@@ -44,7 +44,7 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 
 ## 🛠️ Antes de empezar
 
-1. Abre tu **Mercado Orbital 4.0** (el mismo proyecto de la semana pasada, no uno nuevo) y, en su terminal, instala el visor 3D una sola vez: `pnpm add three @react-three/fiber @react-three/drei`.
+1. Abre tu **Mercado Orbital 4.0** (el mismo proyecto de la semana pasada, no uno nuevo) y, en su terminal, instala el visor 3D una sola vez: `pnpm add three @react-three/fiber @react-three/drei @react-three/postprocessing`.
 2. Copia las carpetas `src` y `public` de este kit encima de las tuyas. Si te pregunta por archivos repetidos, elige reemplazar (se reemplaza `PaginaTaller.jsx`).
 3. En la terminal del proyecto: `pnpm dev`.
 4. Abre `/taller`. Ahora hay un botón **Construir una nave**.

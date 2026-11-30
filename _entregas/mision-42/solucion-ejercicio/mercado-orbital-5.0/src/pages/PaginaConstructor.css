@@ -431,3 +431,25 @@ a.boton-constructor:hover {
 
 .visor .vista-nave { padding: 0; border: 0; background: none; }
 .visor .vista-nave h3 { display: none; }
+
+.visor-calidad {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border: 1px solid #1f4d6b;
+    border-radius: 8px;
+    background: rgba(6, 15, 27, 0.8);
+    color: #8fb3c9;
+    font-size: 0.72rem;
+}
+
+.visor-calidad select {
+    border: 0;
+    background: transparent;
+    color: #e6f6ff;
+    font-size: 0.72rem;
+}
