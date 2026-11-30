@@ -9,9 +9,9 @@ export const CHASIS = {
 };
 
 export const PALETA = {
-    exploradora: { cuerpo: "#e6f1fa", sombra: "#9fb6c9", acento: "#27b7e6", cristal: "#7df9ff", llama: "#4de1ff" },
-    carga: { cuerpo: "#8aa0b6", sombra: "#4a5a70", acento: "#f2a33a", cristal: "#ffd98a", llama: "#ffb347" },
-    combate: { cuerpo: "#5b62a0", sombra: "#2f3563", acento: "#ff7a1a", cristal: "#c9a6ff", llama: "#ff8a3d" },
+    exploradora: { cuerpo: "#f4f9ff", sombra: "#8fb0d0", acento: "#1fb0f0", cristal: "#7df9ff", llama: "#4de1ff" },
+    carga: { cuerpo: "#f0b02e", sombra: "#3d4b60", acento: "#ff6a1a", cristal: "#9af0ff", llama: "#ffb347" },
+    combate: { cuerpo: "#d62b45", sombra: "#5a1426", acento: "#ffc83a", cristal: "#9af0ff", llama: "#ff9a3a" },
 };
 
 // Medidas del chasis elegido. Sin chasis se usa el de exploradora para que las demás piezas tengan dónde colgarse.

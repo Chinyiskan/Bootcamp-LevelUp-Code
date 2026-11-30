@@ -67,7 +67,7 @@ function desgaste() {
 }
 
 // Material PBR: metal pintado con rugosidad y relieve de desgaste. Con "emisivo" también brilla.
-function Mat({ color, emisivo, intensidad = 1, metal = 0.72, rug = 0.5, liso, ...resto }) {
+function Mat({ color, emisivo, intensidad = 1, metal = 0.3, rug = 0.45, liso, ...resto }) {
     const t = liso ? undefined : desgaste();
     return (
         <meshPhysicalMaterial
@@ -78,7 +78,7 @@ function Mat({ color, emisivo, intensidad = 1, metal = 0.72, rug = 0.5, liso, ..
             metalness={metal}
             roughnessMap={t}
             bumpMap={t}
-            bumpScale={1.2}
+            bumpScale={0.6}
             emissive={emisivo ?? "#000000"}
             emissiveIntensity={emisivo ? intensidad : 0}
             {...resto}
@@ -133,7 +133,7 @@ function Remaches({ pos, n = 5, sep = 0.3, eje = "x", color = "#2b3441", r = 0.0
                 return (
                     <mesh key={i} position={p}>
                         <icosahedronGeometry args={[r, 0]} />
-                        <Mat color={color} metal={0.6} />
+                        <Mat color={color} metal={0.3} />
                     </mesh>
                 );
             })}
@@ -197,7 +197,7 @@ function ChasisCombate() {
         return (
             <group>
                 <mesh geometry={perfil} position={[0, 0, -W * 0.7]}>
-                    <Mat color={p.cuerpo} metal={0.5} />
+                    <Mat color={p.cuerpo} metal={0.25} />
                 </mesh>
                 {[-1, 1].map((s) => (
                     <group key={s}>
@@ -248,7 +248,7 @@ export function Chasis({ clase }) {
         const postes = [-1.5, -0.5, 0.5, 1.5];
         return (
             <group>
-                <Bloque tam={[L, H * 2, W * 2]} color="#6f8399" bisel={0.09} />
+                <Bloque tam={[L, H * 2, W * 2]} color={p.cuerpo} bisel={0.09} />
                 <Bloque tam={[L + 0.1, 0.14, W * 2 + 0.1]} pos={[0, -H + 0.04, 0]} color={p.sombra} bisel={0.05} />
                 {postes.map((x) => (
                     <Bloque key={x} tam={[0.16, H * 2 + 0.1, W * 2 + 0.1]} pos={[x, 0, 0]} color={p.sombra} bisel={0.05} />
@@ -281,7 +281,7 @@ export function Chasis({ clase }) {
     const casco = [[-1.4, 0.3], [-1.2, 0.42], [-0.6, 0.5], [0.5, 0.5], [1.0, 0.46], [1.4, 0.34]];
     return (
         <group>
-            <Revol perfil={casco} lados={8} color={p.cuerpo} metal={0.5} />
+            <Revol perfil={casco} lados={8} color={p.cuerpo} metal={0.25} />
             {[-0.7, 0.8].map((x) => (
                 <Revol key={x} perfil={[[x - 0.07, 0.5], [x + 0.07, 0.5]]} lados={8} escala={[1, 1.1, 1.1]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
             ))}
@@ -330,7 +330,7 @@ export function Casco({ clase, chasis }) {
     if (clase === "combate") {
         return (
             <group>
-                <Revol perfil={[[0, W * 1.0], [0.5, W * 0.85], [1.4, W * 0.4], [2.1, 0.04]]} lados={4} rot={[Math.PI / 4, 0, 0]} escala={[1, 0.7, 1.2]} color={p.cuerpo} metal={0.5} />
+                <Revol perfil={[[0, W * 1.0], [0.5, W * 0.85], [1.4, W * 0.4], [2.1, 0.04]]} lados={4} rot={[Math.PI / 4, 0, 0]} escala={[1, 0.7, 1.2]} color={p.cuerpo} metal={0.25} />
                 <mesh position={[0.7, H * 0.7, 0]} scale={[1.7, 0.55, 0.8]}>
                     <icosahedronGeometry args={[0.4, 1]} />
                     <Mat color={p.cristal} emisivo="#8d5cff" intensidad={0.5} metal={0.95} rug={0.06} liso />
@@ -356,7 +356,7 @@ export function Casco({ clase, chasis }) {
 
     return (
         <group>
-            <Revol perfil={[[0, W * 1.0], [0.4, W * 0.9], [1.0, W * 0.55], [1.6, W * 0.2], [1.95, 0.03]]} lados={8} color={p.cuerpo} metal={0.5} />
+            <Revol perfil={[[0, W * 1.0], [0.4, W * 0.9], [1.0, W * 0.55], [1.6, W * 0.2], [1.95, 0.03]]} lados={8} color={p.cuerpo} metal={0.25} />
             <Cupula pos={[0.5, H * 0.72, 0]} tam={[1.7, 0.75, 0.95]} r={0.34} color={p.cristal} aro="#c4d4e2" />
             <Revol perfil={[[0.06, W * 1.0 + 0.04], [0.22, W * 1.0 + 0.04]]} lados={8} escala={[1, 1.05, 1.05]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
             {[-1, 1].map((s) => (
@@ -374,7 +374,7 @@ export function Casco({ clase, chasis }) {
 function Tobera({ r, l = 0.7, y = 0, z = 0, p, llama = 0.9 }) {
     return (
         <group position={[0, y, z]}>
-            <Revol perfil={[[0, r * 1.0], [-l * 0.4, r * 1.1], [-l, r * 1.35]]} lados={10} color={p.sombra} metal={0.6} doble />
+            <Revol perfil={[[0, r * 1.0], [-l * 0.4, r * 1.1], [-l, r * 1.35]]} lados={10} color={p.sombra} metal={0.3} doble />
             {[0.25, 0.5, 0.75].map((k) => (
                 <Revol key={k} perfil={[[-l * k - 0.025, r * (1.05 + 0.3 * k)], [-l * k + 0.025, r * (1.05 + 0.3 * k)]]} lados={10} escala={[1, 1.12, 1.12]} color="#2b3441" metal={0.7} />
             ))}
@@ -450,7 +450,7 @@ function Ala({ clase, lado }) {
     return (
         <group scale={[1, 1, lado]}>
             <mesh geometry={geo} rotation={[Math.PI / 2, 0, 0]}>
-                <Mat color={p.cuerpo} metal={0.45} side={THREE.DoubleSide} />
+                <Mat color={p.cuerpo} metal={0.25} side={THREE.DoubleSide} />
             </mesh>
             {/* borde de ataque */}
             <Bloque tam={[Math.hypot(f[3][0] - f[0][0], f[3][1] - f[0][1]) * 0.9, 0.035, 0.05]} pos={[(f[0][0] + f[2][0]) / 2, 0.06, (f[0][1] + f[2][1]) / 2]} rot={[0, -Math.atan2(f[2][1] - f[0][1], f[2][0] - f[0][0]) + Math.PI, 0]} color={p.acento} emisivo={p.acento} intensidad={0.7} bisel={0.01} />
@@ -461,7 +461,7 @@ function Ala({ clase, lado }) {
             ))}
             {clase === "carga" && (
                 <group position={[punta[0] + 0.1, 0, punta[1] + 0.1]}>
-                    <Revol perfil={[[-0.5, 0.2], [-0.35, 0.24], [0.35, 0.24], [0.55, 0.12]]} lados={8} color={p.sombra} metal={0.5} />
+                    <Revol perfil={[[-0.5, 0.2], [-0.35, 0.24], [0.35, 0.24], [0.55, 0.12]]} lados={8} color={p.sombra} metal={0.25} />
                     <Revol perfil={[[0.55, 0.12], [0.6, 0.12]]} lados={8} color={p.acento} emisivo={p.acento} intensidad={0.8} />
                     <Luz pos={[0.3, 0.26, 0]} color={p.acento} r={0.05} halo={0.45} />
                 </group>
@@ -473,7 +473,7 @@ function Ala({ clase, lado }) {
                         <group key={k} position={[-0.2 - k * 0.3, -0.1, k]}>
                             <mesh rotation={[0, 0, -Math.PI / 2]}>
                                 <cylinderGeometry args={[0.06, 0.06, 0.7, 16]} />
-                                <Mat color={p.sombra} metal={0.6} />
+                                <Mat color={p.sombra} metal={0.3} />
                             </mesh>
                             <mesh position={[0.4, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
                                 <coneGeometry args={[0.06, 0.16, 6]} />
@@ -511,11 +511,11 @@ export function Arma({ clase }) {
             <group>
                 <mesh position={[0, 0.07, 0]}>
                     <cylinderGeometry args={[0.42, 0.46, 0.14, 16]} />
-                    <Mat color={p.sombra} metal={0.6} />
+                    <Mat color={p.sombra} metal={0.3} />
                 </mesh>
                 <mesh position={[0, 0.3, 0]} scale={[1, 0.8, 1]}>
                     <icosahedronGeometry args={[0.36, 2]} />
-                    <Mat color={p.cuerpo} metal={0.5} />
+                    <Mat color={p.cuerpo} metal={0.25} />
                 </mesh>
                 <Bloque tam={[0.4, 0.22, 0.5]} pos={[-0.3, 0.22, 0]} color={p.sombra} bisel={0.04} />
                 {[-1, 1].map((s) => (
@@ -560,12 +560,12 @@ export function Arma({ clase }) {
             <Bloque tam={[0.5, 0.14, 0.3]} pos={[-0.05, 0.07, 0]} color={p.sombra} bisel={0.03} />
             <mesh position={[0, 0.2, 0]}>
                 <sphereGeometry args={[0.17, 16, 12]} />
-                <Mat color={p.cuerpo} metal={0.5} />
+                <Mat color={p.cuerpo} metal={0.25} />
             </mesh>
             {[-1, 1].map((s) => (
                 <mesh key={s} position={[0.6, 0.22, s * 0.09]} rotation={[0, 0, -Math.PI / 2]}>
                     <cylinderGeometry args={[0.035, 0.05, 1.0, 16]} />
-                    <Mat color={p.cuerpo} metal={0.6} />
+                    <Mat color={p.cuerpo} metal={0.3} />
                 </mesh>
             ))}
             <Bloque tam={[0.12, 0.05, 0.28]} pos={[0.3, 0.22, 0]} color={p.acento} emisivo={p.acento} intensidad={0.9} bisel={0.01} />
