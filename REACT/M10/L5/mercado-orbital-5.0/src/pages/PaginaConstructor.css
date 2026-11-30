@@ -1,0 +1,186 @@
+/* Mercado Orbital 5.0: Constructor de naves. Ya viene listo: no hace falta tocarlo. */
+
+.constructor-intro {
+    margin-bottom: 16px;
+    color: #8fb3c9;
+}
+
+/* Tres hijos: selector a la izquierda, plano y stats a la derecha */
+.constructor-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas:
+        "selector vista"
+        "selector stats";
+    gap: 18px;
+    align-items: start;
+}
+
+.selector-piezas { grid-area: selector; }
+.vista-nave { grid-area: vista; }
+.panel-stats { grid-area: stats; }
+
+.selector-piezas,
+.vista-nave,
+.panel-stats {
+    padding: 16px;
+    border: 1px solid #1f4d6b;
+    border-radius: 14px;
+    background: #0c1a2b;
+}
+
+.vista-nave h3,
+.panel-stats h3 {
+    margin-bottom: 10px;
+    color: #9fe6ff;
+}
+
+/* Selector de piezas */
+.grupo-piezas + .grupo-piezas {
+    margin-top: 14px;
+}
+
+.grupo-piezas h3 {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8fb3c9;
+}
+
+.lista-piezas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.boton-pieza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid #1f4d6b;
+    border-radius: 12px;
+    background: #091422;
+    color: #e6f6ff;
+    cursor: pointer;
+}
+
+.boton-pieza:hover {
+    border-color: #61dafb;
+    background: #0f2a44;
+}
+
+.boton-pieza img {
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.pieza-nombre {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.pieza-clase {
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: #133a57;
+    color: #9fe6ff;
+    font-size: 0.72rem;
+}
+
+/* Plano de la nave: rejilla 2x2 */
+.slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 130px;
+    border: 1px dashed #1f4d6b;
+    border-radius: 12px;
+    background: #091422;
+}
+
+.slot-nombre {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8fb3c9;
+}
+
+.slot img {
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.slot-vacio {
+    color: #5b6b78;
+}
+
+/* Stats */
+.panel-stats ul {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+    list-style: none;
+}
+
+.panel-stats li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #091422;
+    color: #8fb3c9;
+}
+
+.panel-stats li b {
+    color: #ffd166;
+}
+
+.stats-piezas {
+    margin-bottom: 8px;
+    color: #8fb3c9;
+}
+
+.panel-stats .boton-agregar {
+    width: 100%;
+}
+
+/* Enlace de la página del taller */
+a.boton-constructor {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: 1px solid #61dafb;
+    border-radius: 10px;
+    background: #61dafb;
+    color: #06121f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.boton-constructor:hover {
+    background: transparent;
+    color: #61dafb;
+}
+
+@media (max-width: 760px) {
+    .constructor-rejilla {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "vista"
+            "stats"
+            "selector";
+    }
+}

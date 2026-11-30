@@ -1,0 +1,134 @@
+[
+  {
+    "id": "casco-exploradora",
+    "nombre": "Casco Mirlo",
+    "categoria": "casco",
+    "clase": "exploradora",
+    "ataque": 1,
+    "velocidad": 5,
+    "blindaje": 3,
+    "costo": 600,
+    "imagen": "img/piezas/casco-exploradora.webp"
+  },
+  {
+    "id": "casco-carga",
+    "nombre": "Casco Tortuga",
+    "categoria": "casco",
+    "clase": "carga",
+    "ataque": 1,
+    "velocidad": 2,
+    "blindaje": 8,
+    "costo": 900,
+    "imagen": "img/piezas/casco-carga.webp"
+  },
+  {
+    "id": "casco-combate",
+    "nombre": "Casco Halcón",
+    "categoria": "casco",
+    "clase": "combate",
+    "ataque": 4,
+    "velocidad": 3,
+    "blindaje": 5,
+    "costo": 1100,
+    "imagen": "img/piezas/casco-combate.webp"
+  },
+  {
+    "id": "motor-exploradora",
+    "nombre": "Motor Ráfaga",
+    "categoria": "motor",
+    "clase": "exploradora",
+    "ataque": 0,
+    "velocidad": 8,
+    "blindaje": 1,
+    "costo": 1200,
+    "imagen": "img/piezas/motor-exploradora.webp"
+  },
+  {
+    "id": "motor-carga",
+    "nombre": "Motor Titán",
+    "categoria": "motor",
+    "clase": "carga",
+    "ataque": 0,
+    "velocidad": 3,
+    "blindaje": 4,
+    "costo": 1500,
+    "imagen": "img/piezas/motor-carga.webp"
+  },
+  {
+    "id": "motor-combate",
+    "nombre": "Motor Furia",
+    "categoria": "motor",
+    "clase": "combate",
+    "ataque": 2,
+    "velocidad": 6,
+    "blindaje": 1,
+    "costo": 1700,
+    "imagen": "img/piezas/motor-combate.webp"
+  },
+  {
+    "id": "alas-exploradora",
+    "nombre": "Alas Planeadoras",
+    "categoria": "alas",
+    "clase": "exploradora",
+    "ataque": 0,
+    "velocidad": 6,
+    "blindaje": 1,
+    "costo": 800,
+    "imagen": "img/piezas/alas-exploradora.webp"
+  },
+  {
+    "id": "alas-carga",
+    "nombre": "Alas Bodega",
+    "categoria": "alas",
+    "clase": "carga",
+    "ataque": 0,
+    "velocidad": 2,
+    "blindaje": 6,
+    "costo": 1000,
+    "imagen": "img/piezas/alas-carga.webp"
+  },
+  {
+    "id": "alas-combate",
+    "nombre": "Alas Cuchilla",
+    "categoria": "alas",
+    "clase": "combate",
+    "ataque": 3,
+    "velocidad": 4,
+    "blindaje": 2,
+    "costo": 1300,
+    "imagen": "img/piezas/alas-combate.webp"
+  },
+  {
+    "id": "arma-exploradora",
+    "nombre": "Láser de práctica",
+    "categoria": "arma",
+    "clase": "exploradora",
+    "ataque": 3,
+    "velocidad": 1,
+    "blindaje": 0,
+    "costo": 500,
+    "imagen": "img/piezas/arma-exploradora.webp"
+  },
+  {
+    "id": "arma-carga",
+    "nombre": "Torreta defensiva",
+    "categoria": "arma",
+    "clase": "carga",
+    "ataque": 4,
+    "velocidad": 0,
+    "blindaje": 2,
+    "costo": 900,
+    "imagen": "img/piezas/arma-carga.webp"
+  },
+  {
+    "id": "arma-combate",
+    "nombre": "Cañón de pulsos",
+    "categoria": "arma",
+    "clase": "combate",
+    "ataque": 9,
+    "velocidad": 0,
+    "blindaje": 0,
+    "costo": 1800,
+    "imagen": "img/piezas/arma-combate.webp"
+  }
+]

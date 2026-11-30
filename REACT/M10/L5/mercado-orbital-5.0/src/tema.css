@@ -1,0 +1,222 @@
+/* Mercado Orbital 5.0 · Tarea MO-502: temas y personalización visual.
+   Se importa en main.jsx después de App.css, así que sus reglas ganan a las de App.css. */
+
+/* Ticket 3 y 4: variables. LayoutTienda pone data-tema en el div.app y cada tema cambia las variables */
+.app {
+    --color-acento: #61dafb;
+    --color-acento-suave: #133a57;
+    --color-borde: #1f4d6b;
+    --color-panel: #0c1a2b;
+    --espacio: 16px;
+    --radio: 14px;
+    --fuente: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+    font-family: var(--fuente);
+}
+
+.app[data-tema="ambar"] {
+    --color-acento: #ffb020;
+    --color-acento-suave: #4a3410;
+    --color-borde: #6b4a1f;
+}
+
+.app[data-tema="violeta"] {
+    --color-acento: #b79cff;
+    --color-acento-suave: #2e2358;
+    --color-borde: #4c3d8f;
+}
+
+.app[data-tema="verde"] {
+    --color-acento: #4ade80;
+    --color-acento-suave: #12402a;
+    --color-borde: #1f6b43;
+}
+
+.app button {
+    font-family: inherit;
+}
+
+/* Ticket 3: el acento se usa en títulos, enlace activo y botones */
+.encabezado h1,
+.titulo-pagina,
+.taller-cabecera h2,
+.producto-datos h2,
+.vista-nave h3,
+.panel-stats h3,
+.servicios h3 {
+    color: var(--color-acento);
+}
+
+.navegacion a.active {
+    border-color: var(--color-borde);
+    background: var(--color-acento-suave);
+    color: var(--color-acento);
+}
+
+.boton-carrito,
+a.boton-constructor {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+.contador {
+    color: var(--color-acento);
+}
+
+/* Ticket 4: bordes y espacios iguales en Catálogo, Taller y Constructor */
+.encabezado,
+.tarjeta,
+.servicios article,
+.selector-piezas,
+.vista-nave,
+.panel-stats,
+.pagina-producto,
+.pagina-estado,
+.taller-cabecera {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.tarjeta,
+.servicios article,
+.selector-piezas,
+.vista-nave,
+.panel-stats {
+    padding: var(--espacio);
+}
+
+.catalogo,
+.servicios,
+.constructor-rejilla,
+.lista-piezas {
+    gap: var(--espacio);
+}
+
+/* Ticket 4: tarjetas de producto rediseñadas */
+.tarjeta {
+    position: relative;
+    border-top: 4px solid var(--color-acento);
+    background: linear-gradient(180deg, var(--color-acento-suave) 0%, var(--color-panel) 45%);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tarjeta h3 {
+    font-size: 1.05rem;
+}
+
+.tarjeta .precio {
+    color: var(--color-acento);
+    font-size: 1.3rem;
+}
+
+.etiqueta,
+.pieza-clase {
+    background: var(--color-acento-suave);
+    color: var(--color-acento);
+}
+
+/* Ticket 4: botones con hover y focus visibles */
+.boton-agregar,
+.boton-ficha,
+.boton-pieza,
+.filtros button,
+.boton-tema {
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.boton-agregar {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
+
+.boton-agregar:hover:not(:disabled),
+a.boton-constructor:hover {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: #06121f;
+}
+
+.boton-pieza:hover,
+.filtros button:hover {
+    border-color: var(--color-acento);
+}
+
+.filtros button.activo {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+}
+
+.app button:focus-visible,
+.app a:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+/* Ticket 2: SelectorTema */
+/* El encabezado pasa a dos filas: marca y navegación arriba, acciones abajo */
+.encabezado {
+    flex-wrap: wrap;
+}
+
+.encabezado-acciones {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--espacio);
+    padding-top: var(--espacio);
+    border-top: 1px solid var(--color-borde);
+}
+
+.selector-tema {
+    display: flex;
+    gap: 6px;
+}
+
+.boton-tema {
+    padding: 4px 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    background: transparent;
+    color: #8fb3c9;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.boton-tema:hover {
+    color: #e6f6ff;
+}
+
+.boton-tema.activo {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: #06121f;
+    font-weight: 700;
+}
+
+/* Ticket 5: ResumenNave y Bonus */
+.resumen-nave {
+    padding: 6px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    background: var(--color-panel);
+    color: var(--color-acento);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.etiqueta-nave {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--color-acento);
+    color: #06121f;
+    font-weight: 700;
+}

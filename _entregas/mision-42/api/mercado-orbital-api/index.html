@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Mercado Orbital</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#070d18;color:#e6f6ff;margin:0;padding:24px}
+h1{color:#61dafb}code{background:#0c1a2b;padding:2px 6px;border-radius:6px;color:#9fe6ff}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+.p{border:1px solid #1f4d6b;border-radius:12px;background:#0c1a2b;padding:12px}
+.p img{width:100%;border-radius:8px;background:#091422}.p h3{margin:8px 0 4px;color:#9fe6ff}.p p{margin:0;color:#8fb3c9;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>API del Mercado Orbital</h1>
+<p>Las piezas para construir naves están en <a href="piezas.json" style="color:#ffd166"><code>/piezas.json</code></a>. Las imágenes están en <code>/img/piezas/&lt;id&gt;.webp</code>.</p>
+<div class="lista" id="lista">Cargando...</div>
+<script>
+fetch("piezas.json").then(r=>r.json()).then(ps=>{
+  const l=document.getElementById("lista");l.textContent="";
+  ps.forEach(p=>{const d=document.createElement("div");d.className="p";
+    d.innerHTML='<img alt="" src="'+p.imagen+'" width="512" height="512"><h3></h3><p></p>';
+    d.querySelector("h3").textContent=p.nombre;
+    d.querySelector("p").textContent=p.categoria+" · "+p.clase+" · ataque "+p.ataque+" · velocidad "+p.velocidad+" · blindaje "+p.blindaje+" · "+p.costo+" cr";
+    l.appendChild(d);});
+}).catch(()=>{document.getElementById("lista").textContent="No se pudo leer piezas.json"});
+</script>
+</body>
+</html>

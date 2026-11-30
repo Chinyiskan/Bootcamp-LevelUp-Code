@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #050a17;
+    color: #e6f1ff;
+    min-height: 100vh;
+}
+
+.tablero {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid #1f3a63;
+    border-radius: 14px;
+    background: #0d1830;
+}
+
+.cabecera h1 {
+    font-size: 1.5rem;
+    color: #61dafb;
+}
+
+.piloto {
+    color: #8aa4c2;
+}
+
+.piloto b {
+    color: #ffd166;
+}
+
+.lista-misiones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.tarjeta-mision {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #1f3a63;
+    border-radius: 14px;
+    background: #0d1830;
+}
+
+.tarjeta-mision h3 {
+    font-size: 1.05rem;
+    color: #e6f1ff;
+}
+
+.datos {
+    color: #8aa4c2;
+    font-size: 0.9rem;
+}
+
+.tarjeta-mision button {
+    margin-top: auto;
+    padding: 9px;
+    border: 1px solid #61dafb;
+    border-radius: 10px;
+    background: transparent;
+    color: #61dafb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tarjeta-mision button:hover {
+    background: #61dafb;
+    color: #050a17;
+}
+
+.tarjeta-mision.aceptada {
+    border-color: #4ade80;
+}
+
+.asignada {
+    margin-top: auto;
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.lista-misiones {
+    list-style: none;
+}
+
+.enlace-mision {
+    display: inline-block;
+    margin-top: 16px;
+    color: #61dafb;
+}
+
+.tarjeta-mision .enlace-mision {
+    margin-top: 0;
+}
+
+.detalle-mision {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #1f3a63;
+    border-radius: 14px;
+    background: #0d1830;
+}
+
+.detalle-mision h2 {
+    color: #e6f1ff;
+}
