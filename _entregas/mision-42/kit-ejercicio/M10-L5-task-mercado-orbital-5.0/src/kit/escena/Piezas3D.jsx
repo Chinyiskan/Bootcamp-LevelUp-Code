@@ -70,8 +70,10 @@ function desgaste() {
 function Mat({ color, emisivo, intensidad = 1, metal = 0.72, rug = 0.5, liso, ...resto }) {
     const t = liso ? undefined : desgaste();
     return (
-        <meshStandardMaterial
+        <meshPhysicalMaterial
             color={color}
+            clearcoat={liso ? 0 : 0.55}
+            clearcoatRoughness={0.28}
             roughness={rug}
             metalness={metal}
             roughnessMap={t}
@@ -79,7 +81,6 @@ function Mat({ color, emisivo, intensidad = 1, metal = 0.72, rug = 0.5, liso, ..
             bumpScale={1.2}
             emissive={emisivo ?? "#000000"}
             emissiveIntensity={emisivo ? intensidad : 0}
-            envMapIntensity={1.1}
             {...resto}
         />
     );
@@ -161,7 +162,7 @@ function Llama({ r, largo, color, nucleo = "#ffffff" }) {
     const b = useRef();
     const h = useRef();
     useFrame(({ clock }) => {
-        const t = clock.getElapsedTime();
+        const t = clock.elapsedTime;
         const f = 1 + Math.sin(t * 31 + r * 11) * 0.1 + Math.sin(t * 13) * 0.08;
         if (a.current) a.current.scale.set(f, 1 + Math.sin(t * 19 + r) * 0.12, f);
         if (b.current) b.current.scale.set(f * 0.9, 1 + Math.sin(t * 27) * 0.1, f * 0.9);

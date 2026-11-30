@@ -6,6 +6,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, OrbitControls, PerformanceMonitor, Stars } from "@react-three/drei";
 import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
 import { anclasDe, medidasDe, ENTRADA } from "./anclas.js";
+import Fusionar from "./Fusionar.jsx";
 import { Chasis, Casco, Motor, Alas, Arma } from "./Piezas3D.jsx";
 
 const GHOST = { chasis: [3, 1.1, 1.1], casco: [0.9, 0.7, 0.7], motor: [0.9, 0.7, 0.7], alas: [1.2, 0.1, 1.6], arma: [0.9, 0.35, 0.5] };
@@ -16,8 +17,8 @@ function Encaje({ categoria, posicion, children }) {
     const t0 = useRef(null);
     useFrame(({ clock }) => {
         if (!ref.current) return;
-        if (t0.current === null) t0.current = clock.getElapsedTime();
-        const k = Math.min((clock.getElapsedTime() - t0.current) / 0.55, 1);
+        if (t0.current === null) t0.current = clock.elapsedTime;
+        const k = Math.min((clock.elapsedTime - t0.current) / 0.55, 1);
         const suave = 1 - Math.pow(1 - k, 3);
         const [ex, ey, ez] = ENTRADA[categoria];
         ref.current.position.set(posicion[0] + ex * (1 - suave), posicion[1] + ey * (1 - suave), posicion[2] + ez * (1 - suave));
@@ -30,7 +31,7 @@ function Encaje({ categoria, posicion, children }) {
 function Hueco({ categoria, posicion, activo }) {
     const ref = useRef();
     useFrame(({ clock }) => {
-        if (ref.current) ref.current.material.opacity = activo ? 0.35 + Math.sin(clock.getElapsedTime() * 6) * 0.15 : 0.12;
+        if (ref.current) ref.current.material.opacity = activo ? 0.35 + Math.sin(clock.elapsedTime * 6) * 0.15 : 0.12;
     });
     const [x, y, z] = posicion;
     const desplazar = categoria === "arma" ? 0.17 : 0;
@@ -69,7 +70,7 @@ function Nave({ nave, arrastrando, sombras }) {
             {Object.keys(piezas).map((cat) =>
                 nave[cat] ? (
                     <Encaje key={nave[cat].id} categoria={cat} posicion={anclas[cat]}>
-                        {piezas[cat]}
+                        <Fusionar>{piezas[cat]}</Fusionar>
                     </Encaje>
                 ) : (
                     <Hueco key={cat} categoria={cat} posicion={anclas[cat]} activo={arrastrando === cat} />
@@ -99,7 +100,7 @@ function sombraBlanda() {
 function Plataforma({ y, largo }) {
     const luces = useRef();
     useFrame(({ clock }) => {
-        if (luces.current) luces.current.rotation.y = clock.getElapsedTime() * 0.25;
+        if (luces.current) luces.current.rotation.y = clock.elapsedTime * 0.25;
     });
     return (
         <group position={[0, y, 0]}>
@@ -185,10 +186,10 @@ function Escena3D({ nave, arrastrando, calidad = "auto" }) {
 
     return (
         <Canvas
-            shadows={nivel >= 1}
+            shadows={nivel >= 1 ? "percentage" : false}
             dpr={nivel >= 2 ? [1, 1.75] : [1, 1.25]}
             camera={{ position: [6.2, 3.2, 7.4], fov: 36 }}
-            gl={{ antialias: true, powerPreference: "high-performance" }}
+            gl={{ antialias: true, stencil: false, powerPreference: "high-performance" }}
         >
             <PerformanceMonitor flipflops={2} onDecline={() => setAuto((n) => Math.max(0, n - 1))} />
             <fog attach="fog" args={["#07122a", 16, 44]} />
@@ -203,10 +204,13 @@ function Escena3D({ nave, arrastrando, calidad = "auto" }) {
                 shadow-camera-right={6}
                 shadow-camera-top={6}
                 shadow-camera-bottom={-6}
-                shadow-bias={-0.0004}
+                shadow-camera-near={1}
+                shadow-camera-far={24}
+                shadow-bias={-0.0002}
+                shadow-normalBias={0.03}
             />
             <directionalLight position={[-6, 3, -5]} intensity={1.4} color="#5ac8ff" />
-            <Environment resolution={256} frames={1}>
+            <Environment resolution={256} frames={1} environmentIntensity={1.25}>
                 <Lightformer form="rect" intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[12, 8, 1]} />
                 <Lightformer form="rect" intensity={1.6} color="#5ac8ff" position={[-7, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
                 <Lightformer form="rect" intensity={1.4} color="#ff9a5a" position={[7, 1, -4]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} />
@@ -217,7 +221,7 @@ function Escena3D({ nave, arrastrando, calidad = "auto" }) {
             <group scale={1.2}>
                 <Nave nave={nave} arrastrando={arrastrando} sombras={nivel >= 1} />
             </group>
-            <OrbitControls enablePan={false} minDistance={4.5} maxDistance={14} maxPolarAngle={Math.PI * 0.55} autoRotate autoRotateSpeed={0.7} enableDamping />
+            <OrbitControls makeDefault enablePan={false} minDistance={4.5} maxDistance={14} maxPolarAngle={Math.PI * 0.55} autoRotate autoRotateSpeed={0.7} enableDamping />
             {nivel >= 2 && (
                 <EffectComposer multisampling={4}>
                     <Bloom mipmapBlur intensity={0.55} luminanceThreshold={0.92} luminanceSmoothing={0.15} />
