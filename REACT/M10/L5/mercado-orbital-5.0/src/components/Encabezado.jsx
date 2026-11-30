@@ -28,6 +28,9 @@ function Encabezado({ totalUnidades, onAbrirCarrito }) {
                 <NavLink to="/">Inicio</NavLink>
                 <NavLink to="/catalogo">Catálogo</NavLink>
                 <NavLink to="/taller">Taller</NavLink>
+                {/* ===== INICIO · Solución Tarea, Ticket 6 ===== */}
+                <NavLink to="/pilotos">Pilotos</NavLink>
+                {/* ===== FIN · Tarea, Ticket 6 ===== */}
                 {/* ===== INICIO · L3, Tarea, Ticket 3 ===== */}
                 <NavLink to="/hangar">Hangar</NavLink>
                 {/* ===== FIN · L3, Tarea, Ticket 3 ===== */}

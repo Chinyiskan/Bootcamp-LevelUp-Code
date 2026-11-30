@@ -28,6 +28,10 @@ import PaginaProducto from "./pages/PaginaProducto.jsx";
 // ===== FIN · L4, Clase, Ticket 1 =====
 // ===== INICIO · Solución Clase, Ticket 1 =====
 import PaginaConstructor from "./pages/PaginaConstructor.jsx";
+// ===== INICIO · Solución Tarea, Ticket 6 =====
+import PaginaPilotos from "./pages/PaginaPilotos.jsx";
+import PaginaPiloto from "./pages/PaginaPiloto.jsx";
+// ===== FIN · Tarea, Ticket 6 =====
 // ===== FIN · Clase, Ticket 1 =====
 
 // El catálogo lo publica el servidor de la estación en esta URL.
@@ -200,6 +204,10 @@ function App() {
                     {/* ===== INICIO · L4, Clase, Ticket 1 ===== */}
                     <Route path="producto/:id" element={<PaginaProducto productos={productos} onAgregar={agregarAlCarrito} />} />
                     {/* ===== FIN · L4, Clase, Ticket 1 ===== */}
+                    {/* ===== INICIO · Solución Tarea, Ticket 6 ===== */}
+                    <Route path="pilotos" element={<PaginaPilotos />} />
+                    <Route path="pilotos/:id" element={<PaginaPiloto />} />
+                    {/* ===== FIN · Tarea, Ticket 6 ===== */}
                     {/* ===== INICIO · L3, Clase, Ticket 4 ===== */}
                     <Route path="*" element={<PaginaNoEncontrada />} />
                     {/* ===== FIN · L3, Clase, Ticket 4 ===== */}
