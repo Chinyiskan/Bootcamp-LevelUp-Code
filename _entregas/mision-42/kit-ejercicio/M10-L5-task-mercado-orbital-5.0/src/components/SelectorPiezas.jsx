@@ -1,4 +1,5 @@
 import { URL_API } from "../config.js";
+import { iniciarArrastre, terminarArrastre } from "../kit/arrastre.js"; // ya viene hecho: arrastrar y soltar
 // TODO 1: importa useContext (de "react") y NaveContext (de "../context/NaveContext.jsx").
 
 const CATEGORIAS = ["casco", "motor", "alas", "arma"];
@@ -20,6 +21,9 @@ function SelectorPiezas({ piezas }) {
                                 <button
                                     key={pieza.id}
                                     className="boton-pieza"
+                                    draggable
+                                    onDragStart={(e) => iniciarArrastre(e, pieza)}
+                                    onDragEnd={terminarArrastre}
                                     // TODO 3: al hacer clic, llama a elegirPieza con esta pieza.
                                     //         Pista: onClick={() => elegirPieza(pieza)}
                                     onClick={() => {}}

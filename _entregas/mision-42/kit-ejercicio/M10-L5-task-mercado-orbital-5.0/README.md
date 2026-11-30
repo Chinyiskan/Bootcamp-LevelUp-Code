@@ -10,7 +10,7 @@
 
 ## 🎯 Misión
 
-El Taller de Nova estrena el **Constructor de naves**: eliges una pieza en una lista y la nave se arma en un plano con sus stats. Hoy hay tres componentes que tienen que compartir la misma nave (`SelectorPiezas`, `VistaNave` y `PanelStats`) y no están conectados.
+El Taller de Nova estrena el **Constructor de naves**: eliges una pieza en una lista (tocándola o arrastrándola) y la nave se va armando entera en el plano, con sus stats. Hoy hay tres componentes que tienen que compartir la misma nave (`SelectorPiezas`, `VistaNave` y `PanelStats`) y no están conectados.
 
 Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos tres componentes lo usen, sin pasar props.
 
@@ -18,6 +18,7 @@ Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos 
 
 - 📍 La página `/taller/constructor` ya viene hecha: pide las piezas a la API y maneja cargando, error y éxito, igual que `PaginaProducto`.
 - 🧩 Ahora mismo los botones no hacen nada, el plano está vacío y los stats marcan 0.
+- 🎮 El juego ya viene armado: el plano que junta las cuatro piezas en una sola nave, arrastrar y soltar, ponerle nombre y guardarla en el navegador. Está en `src/kit/`, `ZonaSoltar.jsx`, `GuardarNave.jsx` y `NaveGuardada.jsx`, marcado como código del kit. No lo tocas: todo eso se enciende solo cuando conectas el contexto.
 - 🔁 Lo que viste en la teoría: `createContext`, `Provider`, `value` y `useContext`.
 
 ### 📦 La carpeta de piezas
@@ -106,11 +107,12 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 
 1. Abre `src/components/VistaNave.jsx` y resuelve sus TODO: importa `useContext` y `NaveContext`.
 2. Lee `nave` del contexto y borra la nave de mentira que viene en el esqueleto.
-3. En cada slot, si hay pieza pinta su imagen; si es `null`, deja el texto **Vacío**.
+3. En cada slot, si hay pieza pinta su imagen; si es `null`, deja el texto **Vacío**. Las posiciones del plano ya vienen en el CSS: cada pieza cae sola en su lugar.
 
 ✅ **Listo cuando**
 - Los 4 slots (casco, motor, alas, arma) dicen **Vacío** al entrar.
-- Al elegir una pieza, su imagen aparece en el slot de su categoría.
+- Al elegir una pieza, su imagen aparece en su sitio del plano, y las cuatro juntas forman una sola nave.
+- Arrastrar una pieza al plano funciona igual que tocarla.
 - Si eliges otra pieza de la misma categoría, reemplaza a la anterior.
 - Si vas al Catálogo con el menú y vuelves al Constructor con el menú (sin recargar la página), la nave sigue armada. Al recargar con F5 o escribir la dirección se vacía: es normal.
 

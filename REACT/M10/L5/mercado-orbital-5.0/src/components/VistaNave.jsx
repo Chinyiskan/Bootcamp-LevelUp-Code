@@ -4,7 +4,8 @@ import { NaveContext } from "../context/NaveContext.jsx";
 // ===== FIN · Clase, Ticket 3 =====
 import { URL_API } from "../config.js";
 
-// Plano de la nave: cuatro slots en rejilla de 2x2. Cada slot muestra la pieza elegida o "Vacío".
+// Plano de la nave: las cuatro piezas se colocan juntas, cada una en su posición (casco al centro, motor atrás, alas, arma al frente).
+// Cada slot muestra la pieza elegida o un hueco vacío.
 function VistaNave() {
     // ===== INICIO · Solución Clase, Ticket 3 =====
     const { nave } = useContext(NaveContext);
@@ -16,10 +17,9 @@ function VistaNave() {
             <div className="slots">
                 {/* ===== INICIO · Solución Clase, Ticket 3 ===== */}
                 {Object.entries(nave).map(([slot, pieza]) => (
-                    <div key={slot} className="slot">
-                        <span className="slot-nombre">{slot}</span>
+                    <div key={slot} className={`slot slot-${slot}`}>
                         {pieza ? (
-                            <img src={`${URL_API}/${pieza.imagen}`} alt={pieza.nombre} width="96" height="96" />
+                            <img src={`${URL_API}/${pieza.imagen}`} alt={pieza.nombre} width="200" height="200" />
                         ) : (
                             <span className="slot-vacio">Vacío</span>
                         )}

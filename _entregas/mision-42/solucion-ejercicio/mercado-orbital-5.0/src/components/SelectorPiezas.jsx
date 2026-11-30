@@ -3,10 +3,11 @@ import { useContext } from "react";
 import { NaveContext } from "../context/NaveContext.jsx";
 // ===== FIN · Clase, Ticket 2 =====
 import { URL_API } from "../config.js";
+import { iniciarArrastre, terminarArrastre } from "../kit/arrastre.js";
 
 const CATEGORIAS = ["casco", "motor", "alas", "arma"];
 
-// Lista las piezas agrupadas por categoría. Al tocar una, la manda a la nave.
+// Lista las piezas agrupadas por categoría. Al tocar una, la manda a la nave (también se pueden arrastrar al plano: eso ya viene hecho).
 function SelectorPiezas({ piezas }) {
     // ===== INICIO · Solución Clase, Ticket 2 =====
     const { elegirPieza } = useContext(NaveContext);
@@ -24,6 +25,9 @@ function SelectorPiezas({ piezas }) {
                                 <button
                                     key={pieza.id}
                                     className="boton-pieza"
+                                    draggable
+                                    onDragStart={(e) => iniciarArrastre(e, pieza)}
+                                    onDragEnd={terminarArrastre}
                                     // ===== INICIO · Solución Clase, Ticket 2 =====
                                     onClick={() => elegirPieza(pieza)}
                                     // ===== FIN · Clase, Ticket 2 =====
