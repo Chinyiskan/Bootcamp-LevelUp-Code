@@ -10,7 +10,7 @@
 
 ## 🎯 Misión
 
-El Taller de Nova estrena el **Constructor de naves**: eliges una pieza en una lista (tocándola o arrastrándola) y la nave se va armando entera en el plano, con sus stats. Hoy hay tres componentes que tienen que compartir la misma nave (`SelectorPiezas`, `VistaNave` y `PanelStats`) y no están conectados.
+El Taller de Nova estrena el **Constructor de naves**: eliges una pieza en una lista (tocándola o arrastrándola) y la nave se va armando entera en un visor 3D, con sus stats. Hoy hay tres componentes que tienen que compartir la misma nave (`SelectorPiezas`, `VistaNave` y `PanelStats`) y no están conectados.
 
 Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos tres componentes lo usen, sin pasar props.
 
@@ -18,15 +18,16 @@ Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos 
 
 - 📍 La página `/taller/constructor` ya viene hecha: pide las piezas a la API y maneja cargando, error y éxito, igual que `PaginaProducto`.
 - 🧩 Ahora mismo los botones no hacen nada, el plano está vacío y los stats marcan 0.
-- 🎮 El juego ya viene armado: el plano que junta las cuatro piezas en una sola nave, arrastrar y soltar, ponerle nombre y guardarla en el navegador. Está en `src/kit/`, `ZonaSoltar.jsx`, `GuardarNave.jsx` y `NaveGuardada.jsx`, marcado como código del kit. No lo tocas: todo eso se enciende solo cuando conectas el contexto.
+- 🎮 El juego ya viene armado: un visor 3D (three.js) donde las cinco piezas se juntan en una sola nave, con cámara que gira, arrastrar y soltar, ponerle nombre y guardarla en el navegador. Está en `src/kit/`, `ZonaSoltar.jsx`, `GuardarNave.jsx` y `NaveGuardada.jsx`, marcado como código del kit. No lo tocas: todo eso se enciende solo cuando conectas el contexto.
 - 🔁 Lo que viste en la teoría: `createContext`, `Provider`, `value` y `useContext`.
 
 ### 📦 La carpeta de piezas
 
-Las piezas viven en `public/piezas.json` (los datos) y `public/img/piezas/` (las imágenes). Son 12: una por cada combinación de categoría y clase.
+Las piezas viven en `public/piezas.json` (los datos) y `public/img/piezas/` (las imágenes). Son 15: una por cada combinación de categoría y clase.
 
 | Categoría | exploradora | carga | combate |
 | --- | --- | --- | --- |
+| 🧱 chasis | `chasis-exploradora` | `chasis-carga` | `chasis-combate` |
 | 🪖 casco | `casco-exploradora` | `casco-carga` | `casco-combate` |
 | 🔥 motor | `motor-exploradora` | `motor-carga` | `motor-combate` |
 | ✈️ alas | `alas-exploradora` | `alas-carga` | `alas-combate` |
@@ -43,7 +44,7 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 
 ## 🛠️ Antes de empezar
 
-1. Abre tu **Mercado Orbital 4.0** (el mismo proyecto de la semana pasada, no uno nuevo).
+1. Abre tu **Mercado Orbital 4.0** (el mismo proyecto de la semana pasada, no uno nuevo) y, en su terminal, instala el visor 3D una sola vez: `pnpm add three @react-three/fiber @react-three/drei`.
 2. Copia las carpetas `src` y `public` de este kit encima de las tuyas. Si te pregunta por archivos repetidos, elige reemplazar (se reemplaza `PaginaTaller.jsx`).
 3. En la terminal del proyecto: `pnpm dev`.
 4. Abre `/taller`. Ahora hay un botón **Construir una nave**.
@@ -87,7 +88,7 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 
 ✅ **Listo cuando**
 - En `/taller` el botón **Construir una nave** abre `/taller/constructor`.
-- La página muestra las 12 piezas en cuatro grupos (casco, motor, alas, arma) y no hay errores rojos en la consola.
+- La página muestra las 15 piezas en cinco grupos (chasis, casco, motor, alas, arma) y no hay errores rojos en la consola.
 
 ### 🟩 Ticket 2 · Elegir una pieza
 
@@ -110,8 +111,8 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 3. En cada slot, si hay pieza pinta su imagen; si es `null`, deja el texto **Vacío**. Las posiciones del plano ya vienen en el CSS: cada pieza cae sola en su lugar.
 
 ✅ **Listo cuando**
-- Los 4 slots (casco, motor, alas, arma) dicen **Vacío** al entrar.
-- Al elegir una pieza, su imagen aparece en su sitio del plano, y las cuatro juntas forman una sola nave.
+- En la pestaña **Plano 2D** los 5 slots (chasis, casco, motor, alas, arma) dicen **Vacío** al entrar.
+- Al elegir una pieza, su imagen aparece en su sitio del plano, y las cinco juntas forman una sola nave (el visor 3D la muestra desde el Ticket 2; el plano 2D es tu Ticket 3).
 - Arrastrar una pieza al plano funciona igual que tocarla.
 - Si eliges otra pieza de la misma categoría, reemplaza a la anterior.
 - Si vas al Catálogo con el menú y vuelves al Constructor con el menú (sin recargar la página), la nave sigue armada. Al recargar con F5 o escribir la dirección se vacía: es normal.
@@ -125,8 +126,8 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 3. Suma ataque, velocidad, blindaje y costo con `reduce`.
 
 ✅ **Listo cuando**
-- Con la nave vacía todo marca 0 y `Piezas: 0 de 4`.
-- Al elegir el `Casco Mirlo` marca ataque 1, velocidad 5, blindaje 3, costo 600 cr y `Piezas: 1 de 4`.
+- Con la nave vacía todo marca 0 y `Piezas: 0 de 5`.
+- Al elegir el `Casco Mirlo` marca ataque 1, velocidad 5, blindaje 3, costo 600 cr y `Piezas: 1 de 5`.
 - Al agregar el `Cañón de pulsos` el ataque sube a 10 y el costo a 2400 cr.
 - Al cambiar una pieza por otra de su categoría, los números se recalculan.
 
@@ -138,7 +139,7 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 2. En `PanelStats.jsx` agrega un botón **Reiniciar nave** que la llame (TODO 5).
 
 ✅ **Listo cuando**
-- Con piezas elegidas, el botón **Reiniciar nave** deja los 4 slots en **Vacío** y los stats en 0.
+- Con piezas elegidas, el botón **Reiniciar nave** deja los 5 slots en **Vacío** y los stats en 0.
 
 ---
 

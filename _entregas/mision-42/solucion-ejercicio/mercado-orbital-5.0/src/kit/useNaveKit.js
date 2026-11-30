@@ -5,7 +5,7 @@ import { createContext, useContext } from "react";
 import { NaveContext } from "../context/NaveContext.jsx";
 
 const SIN_CONTEXTO = createContext(null);
-const VACIA = { casco: null, motor: null, alas: null, arma: null };
+const VACIA = { chasis: null, casco: null, motor: null, alas: null, arma: null };
 const SIN_PROVIDER = { nave: VACIA, elegirPieza: () => {}, reiniciarNave: () => {} };
 
 export function useNaveKit() {

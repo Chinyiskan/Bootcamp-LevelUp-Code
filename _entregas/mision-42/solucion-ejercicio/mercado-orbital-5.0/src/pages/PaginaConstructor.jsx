@@ -3,6 +3,7 @@ import { URL_API } from "../config.js";
 import SelectorPiezas from "../components/SelectorPiezas.jsx";
 import VistaNave from "../components/VistaNave.jsx";
 import PanelStats from "../components/PanelStats.jsx";
+import Visor3D from "../kit/escena/Visor3D.jsx";
 import ZonaSoltar from "../components/ZonaSoltar.jsx";
 import GuardarNave from "../components/GuardarNave.jsx";
 import NaveGuardada from "../components/NaveGuardada.jsx";
@@ -75,7 +76,7 @@ function PaginaConstructor() {
                 <SelectorPiezas piezas={piezas} />
                 <div className="columna-nave">
                     <ZonaSoltar piezas={piezas}>
-                        <VistaNave />
+                        <Visor3D plano={<VistaNave />} />
                     </ZonaSoltar>
                     <GuardarNave onGuardar={(nombre, nave) => setGuardadas(guardarNave(nombre, nave))} />
                 </div>

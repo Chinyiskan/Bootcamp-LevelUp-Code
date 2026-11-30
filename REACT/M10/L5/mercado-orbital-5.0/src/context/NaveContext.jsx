@@ -4,8 +4,8 @@ import { createContext, useState } from "react";
 // createContext(null): el valor por defecto es null, lo que usa un componente que lee el contexto sin Provider arriba
 export const NaveContext = createContext(null);
 
-// Una nave son cuatro slots. Cada slot guarda la pieza elegida (un objeto) o null
-const NAVE_VACIA = { casco: null, motor: null, alas: null, arma: null };
+// Una nave son cinco slots. Cada slot guarda la pieza elegida (un objeto) o null
+const NAVE_VACIA = { chasis: null, casco: null, motor: null, alas: null, arma: null };
 
 // El Provider guarda el estado de la nave y se lo ofrece a todo lo que tenga adentro
 export function NaveProvider({ children }) {

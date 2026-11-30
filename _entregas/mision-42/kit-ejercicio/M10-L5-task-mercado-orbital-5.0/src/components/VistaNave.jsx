@@ -1,14 +1,14 @@
 import { URL_API } from "../config.js";
 // TODO 1: importa useContext (de "react") y NaveContext (de "../context/NaveContext.jsx").
 
-// MO-501 · Ticket 3: el plano de la nave. Las cuatro piezas se colocan juntas, cada una en su posición.
+// MO-501 · Ticket 3: el plano de la nave. Las cinco piezas se colocan juntas, cada una en su posición.
 function VistaNave() {
     // TODO 2: lee nave del contexto.
     //         Pista: const { nave } = useContext(NaveContext);
 
     // Mientras no leas la nave del contexto, esta nave de mentira deja todos los slots vacíos.
     // TODO 3: borra esta línea cuando tengas nave del contexto.
-    const nave = { casco: null, motor: null, alas: null, arma: null };
+    const nave = { chasis: null, casco: null, motor: null, alas: null, arma: null };
 
     return (
         <div className="vista-nave">

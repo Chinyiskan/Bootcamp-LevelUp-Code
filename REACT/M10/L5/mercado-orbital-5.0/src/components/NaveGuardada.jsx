@@ -1,7 +1,7 @@
 // CÓDIGO DEL KIT: no es parte de los tickets, no hace falta tocarlo.
 import { URL_API } from "../config.js";
 
-const SLOTS = ["casco", "motor", "alas", "arma"];
+const SLOTS = ["chasis", "casco", "motor", "alas", "arma"];
 
 export function totalesDe(piezas) {
     const sumar = (campo) => piezas.reduce((suma, pieza) => suma + pieza[campo], 0);

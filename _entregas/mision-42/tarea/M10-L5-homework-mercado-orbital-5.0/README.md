@@ -167,7 +167,7 @@ El patrón es el mismo que ya usas en Catálogo: la lista de tarjetas y la pági
 
 ![Bonus](https://img.shields.io/badge/Bonus-sin%20puntos-8b5cf6?style=flat-square)
 
-En `PanelStats`, muestra la etiqueta **Nave de exploradora**, **Nave de carga** o **Nave de combate** cuando las 4 piezas elegidas son de la misma clase (el campo `clase` de cada pieza). Con menos de 4 piezas o con clases mezcladas no se muestra nada.
+En `PanelStats`, muestra la etiqueta **Nave de exploradora**, **Nave de carga** o **Nave de combate** cuando las 5 piezas elegidas son de la misma clase (el campo `clase` de cada pieza). Con menos de 5 piezas o con clases mezcladas no se muestra nada.
 
 ---
 

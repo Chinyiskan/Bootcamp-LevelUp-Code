@@ -7,8 +7,8 @@ import { createContext, useState } from "react";
 //         Pista: export const NaveContext = createContext(...);
 export const NaveContext = null;
 
-// Una nave son cuatro slots. Cada slot guarda la pieza elegida (un objeto) o null.
-const NAVE_VACIA = { casco: null, motor: null, alas: null, arma: null };
+// Una nave son cinco slots. Cada slot guarda la pieza elegida (un objeto) o null.
+const NAVE_VACIA = { chasis: null, casco: null, motor: null, alas: null, arma: null };
 
 export function NaveProvider({ children }) {
     // TODO 2: crea el estado nave con useState(NAVE_VACIA).

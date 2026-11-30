@@ -8,7 +8,7 @@ function PanelStats() {
     // ===== INICIO · Solución Clase, Ticket 4 =====
     const { nave, reiniciarNave } = useContext(NaveContext);
 
-    // Object.values(nave) da las cuatro piezas (o null). filter(Boolean) deja solo las elegidas
+    // Object.values(nave) da las cinco piezas (o null). filter(Boolean) deja solo las elegidas
     const elegidas = Object.values(nave).filter(Boolean);
     const sumar = (campo) => elegidas.reduce((suma, pieza) => suma + pieza[campo], 0);
 
@@ -23,7 +23,7 @@ function PanelStats() {
     return (
         <div className="panel-stats">
             <h3>Stats de la nave</h3>
-            <p className="stats-piezas">Piezas: {elegidas.length} de 4</p>
+            <p className="stats-piezas">Piezas: {elegidas.length} de 5</p>
             <ul>
                 <li>Ataque <b>{totales.ataque}</b></li>
                 <li>Velocidad <b>{totales.velocidad}</b></li>

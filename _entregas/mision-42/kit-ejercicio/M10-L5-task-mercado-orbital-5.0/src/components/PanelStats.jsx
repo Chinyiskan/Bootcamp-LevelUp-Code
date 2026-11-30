@@ -5,7 +5,7 @@ function PanelStats() {
     // TODO 2: lee nave del contexto (y reiniciarNave si haces el extra).
 
     // TODO 3: arma la lista de piezas elegidas.
-    //         Pista: Object.values(nave) da las 4 piezas (algunas null). filter(Boolean) deja solo las que existen.
+    //         Pista: Object.values(nave) da las 5 piezas (algunas null). filter(Boolean) deja solo las que existen.
     const elegidas = [];
 
     // TODO 4: suma un campo de todas las elegidas con reduce.
@@ -22,7 +22,7 @@ function PanelStats() {
     return (
         <div className="panel-stats">
             <h3>Stats de la nave</h3>
-            <p className="stats-piezas">Piezas: {elegidas.length} de 4</p>
+            <p className="stats-piezas">Piezas: {elegidas.length} de 5</p>
             <ul>
                 <li>Ataque <b>{totales.ataque}</b></li>
                 <li>Velocidad <b>{totales.velocidad}</b></li>

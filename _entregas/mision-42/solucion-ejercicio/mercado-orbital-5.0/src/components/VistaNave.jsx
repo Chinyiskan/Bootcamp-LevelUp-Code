@@ -4,7 +4,7 @@ import { NaveContext } from "../context/NaveContext.jsx";
 // ===== FIN · Clase, Ticket 3 =====
 import { URL_API } from "../config.js";
 
-// Plano de la nave: las cuatro piezas se colocan juntas, cada una en su posición (casco al centro, motor atrás, alas, arma al frente).
+// Plano de la nave: las cinco piezas se colocan juntas, cada una en su posición (motor atrás, chasis al centro, cabina al frente, alas y arma arriba).
 // Cada slot muestra la pieza elegida o un hueco vacío.
 function VistaNave() {
     // ===== INICIO · Solución Clase, Ticket 3 =====

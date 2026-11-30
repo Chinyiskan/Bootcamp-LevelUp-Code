@@ -8,7 +8,7 @@ function PanelStats() {
     // ===== INICIO · Solución Clase, Ticket 4 =====
     const { nave, reiniciarNave } = useContext(NaveContext);
 
-    // Object.values(nave) da las cuatro piezas (o null). filter(Boolean) deja solo las elegidas
+    // Object.values(nave) da las cinco piezas (o null). filter(Boolean) deja solo las elegidas
     const elegidas = Object.values(nave).filter(Boolean);
     const sumar = (campo) => elegidas.reduce((suma, pieza) => suma + pieza[campo], 0);
 
@@ -21,15 +21,15 @@ function PanelStats() {
     // ===== FIN · Clase, Ticket 4 =====
 
     // ===== INICIO · Solución Tarea, Bonus =====
-    // Nave pura: las 4 piezas son de la misma clase
+    // Nave pura: las 5 piezas son de la misma clase
     const clases = elegidas.map((pieza) => pieza.clase);
-    const clasePura = elegidas.length === 4 && clases.every((clase) => clase === clases[0]) ? clases[0] : null;
+    const clasePura = elegidas.length === 5 && clases.every((clase) => clase === clases[0]) ? clases[0] : null;
     // ===== FIN · Tarea, Bonus =====
 
     return (
         <div className="panel-stats">
             <h3>Stats de la nave</h3>
-            <p className="stats-piezas">Piezas: {elegidas.length} de 4</p>
+            <p className="stats-piezas">Piezas: {elegidas.length} de 5</p>
             {/* ===== INICIO · Solución Tarea, Bonus ===== */}
             {clasePura && <p className="etiqueta-nave">Nave de {clasePura}</p>}
             {/* ===== FIN · Tarea, Bonus ===== */}

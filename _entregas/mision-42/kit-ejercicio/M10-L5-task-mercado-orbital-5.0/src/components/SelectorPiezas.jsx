@@ -2,7 +2,7 @@ import { URL_API } from "../config.js";
 import { iniciarArrastre, terminarArrastre } from "../kit/arrastre.js"; // ya viene hecho: arrastrar y soltar
 // TODO 1: importa useContext (de "react") y NaveContext (de "../context/NaveContext.jsx").
 
-const CATEGORIAS = ["casco", "motor", "alas", "arma"];
+const CATEGORIAS = ["chasis", "casco", "motor", "alas", "arma"];
 
 // MO-501 · Ticket 2: al tocar una pieza, se manda a la nave.
 function SelectorPiezas({ piezas }) {

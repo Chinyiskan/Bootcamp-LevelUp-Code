@@ -1,22 +1,22 @@
 # API del Mercado Orbital
 
-Sitio estático con JSON puro. Sirve las 12 piezas del Constructor de naves (Mercado Orbital 5.0).
+Sitio estático con JSON puro. Sirve las 15 piezas del Constructor de naves (Mercado Orbital 5.0).
 
 ## Contenido
 
 | Archivo | Para qué |
 | --- | --- |
-| `piezas.json` | Arreglo de 12 piezas: `id, nombre, categoria, clase, ataque, velocidad, blindaje, costo, imagen` |
+| `piezas.json` | Arreglo de 15 piezas: `id, nombre, categoria, clase, ataque, velocidad, blindaje, costo, imagen` |
 | `img/piezas/<id>.webp` | Una imagen por pieza (512x512, fondo transparente) |
 | `vercel.json` | CORS abierto (`Access-Control-Allow-Origin: *`) y caché corta (60 s) |
 | `index.html` | Lista las piezas, para comprobar a ojo que la API responde |
 | `validar.py` | Revisa que el JSON esté bien: `python3 validar.py` |
 
-Categorías: `casco`, `motor`, `alas`, `arma`. Clases: `exploradora` (velocidad), `carga` (blindaje), `combate` (ataque). Cada combinación categoría + clase existe una vez, y el `id` es `<categoria>-<clase>`.
+Categorías: `chasis`, `casco`, `motor`, `alas`, `arma`. Clases: `exploradora` (velocidad), `carga` (blindaje), `combate` (ataque). Cada combinación categoría + clase existe una vez, y el `id` es `<categoria>-<clase>`.
 
 ## Imágenes: son placeholder
 
-Las 12 imágenes de `img/piezas/` son bloques de color con el id escrito. Se reemplazan por las definitivas con el mismo nombre de archivo (se llaman igual que el `id`, por ejemplo `casco-exploradora.webp`), 512x512, fondo transparente, `.webp`. No hay que tocar el JSON.
+Las 15 imágenes de `img/piezas/` son bloques de color con el id escrito. Se reemplazan por las definitivas con el mismo nombre de archivo (se llaman igual que el `id`, por ejemplo `casco-exploradora.webp`), 512x512, fondo transparente, `.webp`. No hay que tocar el JSON.
 
 ## Publicar en Vercel
 

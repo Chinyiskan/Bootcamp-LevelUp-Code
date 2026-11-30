@@ -3,28 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>API Mercado Orbital</title>
+<title>Mercado Orbital API · Documentación</title>
+<meta name="description" content="API de solo lectura con las piezas para construir naves del Mercado Orbital. Documentación, ejemplos y prueba en vivo.">
 <style>
-body{font-family:system-ui,sans-serif;background:#070d18;color:#e6f6ff;margin:0;padding:24px}
-h1{color:#61dafb}code{background:#0c1a2b;padding:2px 6px;border-radius:6px;color:#9fe6ff}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
-.p{border:1px solid #1f4d6b;border-radius:12px;background:#0c1a2b;padding:12px}
-.p img{width:100%;border-radius:8px;background:#091422}.p h3{margin:8px 0 4px;color:#9fe6ff}.p p{margin:0;color:#8fb3c9;font-size:.9rem}
+:root{
+  --bg:#070d18;--panel:#0b1626;--panel2:#0f1e33;--line:#1b3550;--txt:#dbe9f5;--mut:#8aa4ba;
+  --cy:#4cc9f0;--cy2:#9be7ff;--ok:#5ee6a8;--warn:#ffd166;--code:#06101d;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 var(--sans)}
+a{color:var(--cy2)}
+code{font-family:var(--mono);font-size:.92em;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--cy2)}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;padding:28px 20px;border-right:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.02em;color:#fff;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.ver{font:12px var(--mono);color:var(--mut);margin:0 0 26px}
+nav a{display:block;color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.94rem;border-left:2px solid transparent}
+nav a:hover{color:#fff;background:var(--panel)}
+nav a.on{color:#fff;border-left-color:var(--cy);background:var(--panel)}
+nav .grp{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#587089;margin:20px 10px 6px}
+main{padding:44px 44px 90px;min-width:0}
+.hero h1{font-size:2.5rem;line-height:1.15;margin:0 0 12px;color:#fff;letter-spacing:-.01em}
+.hero p{font-size:1.1rem;color:var(--mut);max-width:62ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font:12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--cy2);background:var(--panel)}
+.chip.ok{color:var(--ok)}
+.base{display:flex;align-items:center;gap:10px;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:14px var(--mono);overflow:auto}
+.base span{color:var(--mut)}
+section{margin-top:56px}
+h2{font-size:1.5rem;margin:0 0 6px;color:#fff;display:flex;align-items:center;gap:10px}
+h2 small{font:12px var(--mono);color:var(--cy);letter-spacing:.1em}
+h3{margin:28px 0 8px;font-size:1.05rem;color:var(--cy2)}
+.lead{color:var(--mut);margin:0 0 18px;max-width:68ch}
+.ep{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:14px 0;overflow:hidden}
+.ep header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.m{font:700 12px var(--mono);padding:3px 9px;border-radius:6px;background:rgba(94,230,168,.14);color:var(--ok);border:1px solid rgba(94,230,168,.35)}
+.path{font:15px var(--mono);color:#fff}
+.ep .body{padding:14px 16px}
+.ep .body p{margin:0 0 6px;color:var(--mut)}
+pre{margin:10px 0;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.6 var(--mono);color:#cfe6f7;position:relative}
+pre .k{color:#7fd0ff}pre .s{color:#a6e3a1}pre .n{color:#ffd166}pre .c{color:#5f7a92}
+.cp{position:absolute;top:8px;right:8px;font:12px var(--mono);background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+.cp:hover{color:#fff;border-color:var(--cy)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6f8aa1;background:var(--panel)}
+td:first-child{font-family:var(--mono);color:var(--cy2);white-space:nowrap}
+td.t{font-family:var(--mono);color:var(--warn);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px;border-left:1px solid var(--line);margin-left:16px}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-17px;top:0;width:33px;height:33px;border-radius:50%;background:var(--panel2);border:1px solid var(--cy);color:var(--cy2);display:grid;place-items:center;font:700 14px var(--mono)}
+.steps h4{margin:2px 0 4px;color:#fff;font-size:1.05rem}
+.steps p{margin:0 0 6px;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs button{font:13px var(--mono);background:var(--panel);color:var(--mut);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:7px 14px;cursor:pointer}
+.tabs button.on{background:var(--code);color:#fff;border-color:var(--cy)}
+.tabs+pre{margin-top:0;border-top-left-radius:0}
+.try{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+select,button.go{font:14px var(--mono);background:var(--code);color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button.go{background:var(--cy);color:#04121f;border-color:var(--cy);font-weight:700;cursor:pointer}
+button.go:hover{background:var(--cy2)}
+.stat{font:13px var(--mono);color:var(--mut)}
+.stat b{color:var(--ok)}
+.out{max-height:340px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.card{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:10px}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#091422}
+.card b{display:block;margin-top:6px;font-size:.92rem;color:#fff}
+.card span{font:11.5px var(--mono);color:var(--mut)}
+.note{border-left:3px solid var(--warn);background:rgba(255,209,102,.07);padding:10px 14px;border-radius:0 10px 10px 0;color:#e9d9ac;margin:14px 0}
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tech div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.tech b{display:block;color:#fff}.tech span{color:var(--mut);font-size:.9rem}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:#587089;font:12px var(--mono)}
+@media(max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:14px 16px}
+  nav .grp,nav .ver{display:none}
+  .brand{width:100%}
+  main{padding:28px 16px 60px}
+  .hero h1{font-size:1.9rem}
+}
 </style>
 </head>
 <body>
-<h1>API del Mercado Orbital</h1>
-<p>Las piezas para construir naves están en <a href="piezas.json" style="color:#ffd166"><code>/piezas.json</code></a>. Las imágenes están en <code>/img/piezas/&lt;id&gt;.webp</code>.</p>
-<div class="lista" id="lista">Cargando...</div>
+<div class="wrap">
+<nav aria-label="Secciones">
+  <div class="brand"><i></i>Mercado Orbital API</div>
+  <p class="ver">v1 · solo lectura</p>
+  <div class="grp">Empezar</div>
+  <a href="#inicio" class="on">Introducción</a>
+  <a href="#conectar">Conectarte en 4 pasos</a>
+  <div class="grp">Referencia</div>
+  <a href="#endpoints">Endpoints</a>
+  <a href="#modelo">Modelo de datos</a>
+  <a href="#respuestas">Códigos y errores</a>
+  <div class="grp">Práctica</div>
+  <a href="#probar">Probar en vivo</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#tecnologias">Tecnologías</a>
+</nav>
+
+<main>
+<section class="hero" id="inicio" style="margin-top:0">
+  <h1>Mercado Orbital API</h1>
+  <p>Una API pública con el catálogo de piezas para construir naves: chasis, cascos, motores, alas y armas, cada una con sus estadísticas y su imagen. Tu app pide los datos, los recibe en JSON y los muestra donde quiera.</p>
+  <div class="chips">
+    <span class="chip ok">Estado: en línea</span>
+    <span class="chip">REST + JSON</span>
+    <span class="chip">Sin clave de acceso</span>
+    <span class="chip">CORS abierto</span>
+    <span class="chip">Solo GET</span>
+  </div>
+  <div class="base"><span>URL base</span><code id="base">https://mercado-orbital-api.vercel.app</code><button class="cp" style="position:static;margin-left:auto" data-copy-el="base">Copiar</button></div>
+</section>
+
+<section id="conectar">
+  <h2><small>01</small>Conectarte en 4 pasos</h2>
+  <p class="lead">No necesitas cuenta ni clave. Si tu proyecto puede hacer un <code>fetch</code>, ya puede usar esta API.</p>
+  <ol class="steps">
+    <li>
+      <h4>Guarda la URL base en un solo lugar</h4>
+      <p>Una constante en un archivo de configuración. Si la dirección cambia algún día, la cambias en una línea.</p>
+      <pre><span class="k">export const</span> URL_API = <span class="s">"https://mercado-orbital-api.vercel.app"</span>;</pre>
+    </li>
+    <li>
+      <h4>Pide los datos con fetch</h4>
+      <p>El endpoint <code>/piezas.json</code> devuelve un arreglo con todas las piezas. <code>fetch</code> es asíncrono: usa <code>await</code> y revisa <code>response.ok</code>.</p>
+      <div class="tabs" role="tablist"><button class="on" data-tab="js">JavaScript</button><button data-tab="react">React</button></div>
+      <pre data-pane="js"><span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">`${URL_API}/piezas.json`</span>);
+<span class="k">if</span> (!response.ok) <span class="k">throw new</span> Error(<span class="s">"La API respondió "</span> + response.status);
+<span class="k">const</span> piezas = <span class="k">await</span> response.json();
+console.log(piezas.length); <span class="c">// 15</span></pre>
+      <pre data-pane="react" hidden><span class="k">const</span> [piezas, setPiezas] = useState([]);
+<span class="k">const</span> [error, setError] = useState(<span class="s">""</span>);
+
+useEffect(() =&gt; {
+  <span class="k">async function</span> cargar() {
+    <span class="k">try</span> {
+      <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">`${URL_API}/piezas.json`</span>);
+      <span class="k">if</span> (!response.ok) <span class="k">throw new</span> Error(response.status);
+      setPiezas(<span class="k">await</span> response.json());
+    } <span class="k">catch</span> {
+      setError(<span class="s">"No se pudo cargar el catálogo"</span>);
+    }
+  }
+  cargar();
+}, []);</pre>
+    </li>
+    <li>
+      <h4>Arma la dirección de cada imagen</h4>
+      <p>El campo <code>imagen</code> es una ruta relativa. Pégala a la URL base con una barra en medio.</p>
+      <pre>&lt;img src={<span class="s">`${URL_API}/${pieza.imagen}`</span>} alt={pieza.nombre} /&gt;</pre>
+    </li>
+    <li>
+      <h4>Prueba que responde</h4>
+      <p>Abre la consola de tu navegador o usa la sección <a href="#probar">Probar en vivo</a> de esta página. Si ves 15 piezas, estás conectado.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="endpoints">
+  <h2><small>02</small>Endpoints</h2>
+  <p class="lead">Dos rutas, las dos de solo lectura. Esta API solo responde a <code>GET</code>.</p>
+
+  <div class="ep">
+    <header><span class="m">GET</span><span class="path">/piezas.json</span></header>
+    <div class="body">
+      <p>Devuelve el catálogo completo: un arreglo con las 15 piezas.</p>
+      <pre><span class="c">curl</span> https://mercado-orbital-api.vercel.app/piezas.json</pre>
+      <h3>Respuesta 200 · application/json</h3>
+      <pre id="sample">[
+  {
+    <span class="k">"id"</span>: <span class="s">"casco-exploradora"</span>,
+    <span class="k">"nombre"</span>: <span class="s">"Casco Mirlo"</span>,
+    <span class="k">"categoria"</span>: <span class="s">"casco"</span>,
+    <span class="k">"clase"</span>: <span class="s">"exploradora"</span>,
+    <span class="k">"ataque"</span>: <span class="n">1</span>,
+    <span class="k">"velocidad"</span>: <span class="n">5</span>,
+    <span class="k">"blindaje"</span>: <span class="n">3</span>,
+    <span class="k">"costo"</span>: <span class="n">600</span>,
+    <span class="k">"imagen"</span>: <span class="s">"img/piezas/casco-exploradora.webp"</span>
+  },
+  <span class="c">// ... 11 piezas más</span>
+]</pre>
+    </div>
+  </div>
+
+  <div class="ep">
+    <header><span class="m">GET</span><span class="path">/img/piezas/{id}.webp</span></header>
+    <div class="body">
+      <p>Devuelve la imagen de una pieza. Sustituye <code>{id}</code> por el <code>id</code> de la pieza. Imagen WebP de 512 × 512 px.</p>
+      <pre><span class="c">// Ejemplo</span>
+https://mercado-orbital-api.vercel.app/img/piezas/motor-carga.webp</pre>
+    </div>
+  </div>
+
+  <div class="note">La API no filtra ni pagina: te manda todo el catálogo y tú filtras en tu app. Para quedarte con una categoría, usa <code>piezas.filter(p =&gt; p.categoria === "motor")</code>.</div>
+</section>
+
+<section id="modelo">
+  <h2><small>03</small>Modelo de datos</h2>
+  <p class="lead">Cada pieza del arreglo tiene estos nueve campos.</p>
+  <table>
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td class="t">string</td><td>Identificador único. Sirve como <code>key</code> al pintar listas y para armar la ruta de la imagen.</td></tr>
+      <tr><td>nombre</td><td class="t">string</td><td>Nombre comercial de la pieza.</td></tr>
+      <tr><td>categoria</td><td class="t">string</td><td>Una de: <code>chasis</code>, <code>casco</code>, <code>motor</code>, <code>alas</code>, <code>arma</code>.</td></tr>
+      <tr><td>clase</td><td class="t">string</td><td>Una de: <code>exploradora</code>, <code>carga</code>, <code>combate</code>.</td></tr>
+      <tr><td>ataque</td><td class="t">number</td><td>Potencia ofensiva de la pieza.</td></tr>
+      <tr><td>velocidad</td><td class="t">number</td><td>Aporte a la velocidad de la nave.</td></tr>
+      <tr><td>blindaje</td><td class="t">number</td><td>Resistencia al daño.</td></tr>
+      <tr><td>costo</td><td class="t">number</td><td>Precio en créditos.</td></tr>
+      <tr><td>imagen</td><td class="t">string</td><td>Ruta relativa a la imagen, por ejemplo <code>img/piezas/casco-exploradora.webp</code>.</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">El catálogo tiene 5 categorías por 3 clases: 15 piezas, una por cada combinación.</p>
+</section>
+
+<section id="respuestas">
+  <h2><small>04</small>Códigos y errores</h2>
+  <table>
+    <thead><tr><th>Código</th><th>Qué significa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>200</td><td>Todo bien, los datos vienen en el cuerpo.</td><td>Llama a <code>response.json()</code>.</td></tr>
+      <tr><td>404</td><td>La ruta o el <code>id</code> de la imagen no existe.</td><td>Revisa la ortografía de la URL y del <code>id</code>.</td></tr>
+      <tr><td>5xx</td><td>Falla del servidor.</td><td>Muestra un mensaje al usuario y deja reintentar.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><code>fetch</code> no lanza error con un 404 o un 500: solo falla si no hay red. Por eso hay que revisar <code>response.ok</code> en cada petición.</div>
+  <h3>Datos técnicos</h3>
+  <table>
+    <tbody>
+      <tr><td>CORS</td><td>Abierto (<code>Access-Control-Allow-Origin: *</code>). Funciona desde <code>localhost</code> y desde cualquier sitio.</td></tr>
+      <tr><td>Caché</td><td>60 segundos. Un cambio en el catálogo puede tardar hasta un minuto en verse.</td></tr>
+      <tr><td>Métodos</td><td><code>GET</code> y <code>OPTIONS</code>.</td></tr>
+      <tr><td>Autenticación</td><td>Ninguna.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="probar">
+  <h2><small>05</small>Probar en vivo</h2>
+  <p class="lead">Esta consola hace un <code>fetch</code> real a la API desde tu navegador.</p>
+  <div class="try">
+    <div class="row">
+      <select id="filtro" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+        <option>chasis</option><option>casco</option><option>motor</option><option>alas</option><option>arma</option>
+      </select>
+      <button class="go" id="enviar">Enviar petición</button>
+      <span class="stat" id="stat">Sin enviar</span>
+    </div>
+    <pre class="out" id="out">// La respuesta aparece aquí</pre>
+  </div>
+</section>
+
+<section id="catalogo">
+  <h2><small>06</small>Catálogo</h2>
+  <p class="lead">Las 15 piezas que devuelve la API, leídas en este momento.</p>
+  <div class="grid" id="grid"><span class="stat">Cargando...</span></div>
+</section>
+
+<section id="tecnologias">
+  <h2><small>07</small>Tecnologías compatibles</h2>
+  <p class="lead">Es HTTP y JSON, así que lo lee casi cualquier cosa.</p>
+  <div class="tech">
+    <div><b>React</b><span>Con <code>fetch</code> dentro de <code>useEffect</code>.</span></div>
+    <div><b>JavaScript puro</b><span>Cualquier navegador moderno.</span></div>
+    <div><b>Node.js</b><span><code>fetch</code> viene incluido desde la versión 18.</span></div>
+    <div><b>Python</b><span>Con <code>requests.get(url).json()</code>.</span></div>
+    <div><b>curl y Postman</b><span>Para probar sin escribir una app.</span></div>
+    <div><b>Vercel</b><span>Aquí se aloja: archivos estáticos con CDN.</span></div>
+  </div>
+</section>
+
+<footer>Mercado Orbital API · v1 · datos de ejemplo para práctica en LevelUp Code</footer>
+</main>
+</div>
+
 <script>
-fetch("piezas.json").then(r=>r.json()).then(ps=>{
-  const l=document.getElementById("lista");l.textContent="";
-  ps.forEach(p=>{const d=document.createElement("div");d.className="p";
-    d.innerHTML='<img alt="" src="'+p.imagen+'" width="512" height="512"><h3></h3><p></p>';
-    d.querySelector("h3").textContent=p.nombre;
-    d.querySelector("p").textContent=p.categoria+" · "+p.clase+" · ataque "+p.ataque+" · velocidad "+p.velocidad+" · blindaje "+p.blindaje+" · "+p.costo+" cr";
-    l.appendChild(d);});
-}).catch(()=>{document.getElementById("lista").textContent="No se pudo leer piezas.json"});
+(function(){
+  var BASE = location.protocol.indexOf("http") === 0 ? location.origin : "https://mercado-orbital-api.vercel.app";
+  document.getElementById("base").textContent = BASE;
+
+  // copiar
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-copy-el]"); if(!b) return;
+    var txt = document.getElementById(b.getAttribute("data-copy-el")).textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar"; }, 1500); });
+  });
+
+  // pestañas
+  document.querySelectorAll(".tabs").forEach(function(tabs){
+    tabs.addEventListener("click", function(e){
+      var t = e.target.closest("button"); if(!t) return;
+      tabs.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === t); });
+      var li = tabs.parentElement;
+      li.querySelectorAll("[data-pane]").forEach(function(p){ p.hidden = p.getAttribute("data-pane") !== t.getAttribute("data-tab"); });
+    });
+  });
+
+  // menú lateral: resalta la sección visible
+  var links = document.querySelectorAll("nav a");
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); }); } });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll("main section").forEach(function(s){ obs.observe(s); });
+
+  // probar en vivo
+  var stat = document.getElementById("stat"), out = document.getElementById("out");
+  document.getElementById("enviar").addEventListener("click", function(){
+    var cat = document.getElementById("filtro").value;
+    var t0 = performance.now();
+    stat.textContent = "Enviando...";
+    fetch(BASE + "/piezas.json").then(function(r){
+      var ms = Math.round(performance.now() - t0);
+      stat.textContent = "";
+      var b = document.createElement("b"); b.textContent = r.status + " " + (r.ok ? "OK" : "Error");
+      stat.appendChild(b); stat.appendChild(document.createTextNode(" · " + ms + " ms"));
+      return r.json();
+    }).then(function(ps){
+      var res = cat ? ps.filter(function(p){ return p.categoria === cat; }) : ps;
+      out.textContent = (cat ? "// filtrado en tu navegador: categoria === \"" + cat + "\" (" + res.length + ")\n" : "") + JSON.stringify(res, null, 2);
+    }).catch(function(){ stat.textContent = "No se pudo conectar"; out.textContent = "// Error de red"; });
+  });
+
+  // catálogo
+  fetch(BASE + "/piezas.json").then(function(r){ return r.json(); }).then(function(ps){
+    var g = document.getElementById("grid"); g.textContent = "";
+    ps.forEach(function(p){
+      var c = document.createElement("div"); c.className = "card";
+      var im = document.createElement("img"); im.alt = ""; im.width = 512; im.height = 512; im.loading = "lazy"; im.src = BASE + "/" + p.imagen;
+      var n = document.createElement("b"); n.textContent = p.nombre;
+      var s = document.createElement("span"); s.textContent = p.categoria + " · " + p.clase + " · " + p.costo + " cr";
+      c.appendChild(im); c.appendChild(n); c.appendChild(s); g.appendChild(c);
+    });
+  }).catch(function(){ document.getElementById("grid").textContent = "No se pudo leer piezas.json"; });
+})();
 </script>
 </body>
 </html>

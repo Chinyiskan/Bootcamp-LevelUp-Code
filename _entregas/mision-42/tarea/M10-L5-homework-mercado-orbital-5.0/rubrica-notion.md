@@ -51,7 +51,7 @@ Fallas comunes: usar `<a href>` en vez de `Link` (recarga la página y borra la 
 
 ## Bonus (sin puntos)
 
-- [ ] `PanelStats` muestra "Nave de exploradora", "Nave de carga" o "Nave de combate" solo cuando las 4 piezas son de la misma clase.
+- [ ] `PanelStats` muestra "Nave de exploradora", "Nave de carga" o "Nave de combate" solo cuando las 5 piezas son de la misma clase.
 
 ## Total
 

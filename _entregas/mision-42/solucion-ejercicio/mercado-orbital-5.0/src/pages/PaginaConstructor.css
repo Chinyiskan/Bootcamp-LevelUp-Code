@@ -22,7 +22,7 @@
 .panel-stats { grid-area: stats; }
 
 .selector-piezas,
-.columna-nave .vista-nave,
+.columna-nave .visor,
 .panel-stats {
     padding: 16px;
     border: 1px solid #1f4d6b;
@@ -91,7 +91,7 @@
     font-size: 0.72rem;
 }
 
-/* Plano de la nave: las cuatro piezas se apilan en un mismo escenario, cada una en su posición */
+/* Plano de la nave: las cinco piezas se apilan en un mismo escenario, cada una en su posición */
 .slots {
     position: relative;
     width: 100%;
@@ -119,10 +119,11 @@
     pointer-events: none;
 }
 
-.slot-motor { left: 3%;  top: 22%; width: 40%; z-index: 1; }
-.slot-alas  { left: 26%; top: 14%; width: 46%; z-index: 4; }
-.slot-casco { left: 30%; top: 20%; width: 42%; z-index: 3; }
-.slot-arma  { left: 60%; top: 40%; width: 30%; z-index: 5; }
+.slot-motor  { left: 4%;  top: 34%; width: 28%; z-index: 1; }
+.slot-chasis { left: 27%; top: 33%; width: 34%; z-index: 2; }
+.slot-casco  { left: 55%; top: 34%; width: 30%; z-index: 3; }
+.slot-alas   { left: 29%; top: 23%; width: 30%; z-index: 4; }
+.slot-arma   { left: 33%; top: 12%; width: 22%; z-index: 5; }
 
 .slot-nombre {
     position: absolute;
@@ -152,12 +153,14 @@
 }
 
 /* Nombre del hueco encima de "Vacío" */
+.slot-chasis .slot-vacio::before { content: "chasis"; font-weight: 700; }
 .slot-casco .slot-vacio::before { content: "casco"; font-weight: 700; }
 .slot-motor .slot-vacio::before { content: "motor"; font-weight: 700; }
 .slot-alas .slot-vacio::before { content: "alas"; font-weight: 700; }
 .slot-arma .slot-vacio::before { content: "arma"; font-weight: 700; }
 
 /* Mientras se arrastra una pieza, su hueco se ilumina */
+body[data-arrastrando="chasis"] .slot-chasis .slot-vacio,
 body[data-arrastrando="casco"] .slot-casco .slot-vacio,
 body[data-arrastrando="motor"] .slot-motor .slot-vacio,
 body[data-arrastrando="alas"] .slot-alas .slot-vacio,
@@ -167,6 +170,7 @@ body[data-arrastrando="arma"] .slot-arma .slot-vacio {
     color: #e6f6ff;
 }
 
+body[data-arrastrando="chasis"] .slot-chasis img,
 body[data-arrastrando="casco"] .slot-casco img,
 body[data-arrastrando="motor"] .slot-motor img,
 body[data-arrastrando="alas"] .slot-alas img,
@@ -186,6 +190,7 @@ body[data-arrastrando="arma"] .slot-arma img {
     100% { transform: scale(1); }
 }
 
+.zona-soltar[data-nuevo="chasis"] .slot-chasis img,
 .zona-soltar[data-nuevo="casco"] .slot-casco img,
 .zona-soltar[data-nuevo="motor"] .slot-motor img,
 .zona-soltar[data-nuevo="alas"] .slot-alas img,
@@ -354,3 +359,75 @@ a.boton-constructor:hover {
             "selector";
     }
 }
+
+/* Visor 3D */
+.visor-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.visor-cabecera h3 { margin: 0; color: #9fe6ff; }
+
+.visor-pestanas { display: flex; gap: 4px; }
+
+.visor-pestanas button {
+    padding: 4px 12px;
+    border: 1px solid #1f4d6b;
+    border-radius: 8px;
+    background: transparent;
+    color: #8fb3c9;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.visor-pestanas button.activa {
+    border-color: #61dafb;
+    background: #0f2a44;
+    color: #e6f6ff;
+}
+
+.visor-3d {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #060f1b;
+}
+
+.visor-3d canvas { display: block; }
+
+.visor-cargando {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8fb3c9;
+}
+
+.visor-ayuda {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #8fb3c9;
+    text-align: center;
+}
+
+.visor-3d .visor-ayuda {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    margin: 0;
+    pointer-events: none;
+}
+
+.zona-soltar.sobre .visor-3d {
+    outline: 2px solid #61dafb;
+    box-shadow: 0 0 24px rgba(97, 218, 251, 0.35);
+}
+
+.visor .vista-nave { padding: 0; border: 0; background: none; }
+.visor .vista-nave h3 { display: none; }
