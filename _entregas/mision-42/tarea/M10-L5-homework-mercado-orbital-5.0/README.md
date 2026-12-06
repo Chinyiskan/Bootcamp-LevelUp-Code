@@ -10,7 +10,7 @@
 
 <div align="center">
 
-<img src="assets/nova-celebra.gif" width="300" alt="Nova celebra el cierre del módulo">
+<img src="assets/nova-lectura.gif" width="380" alt="Nova leyendo un manual con audífonos mientras Kuma duerme">
 
 </div>
 

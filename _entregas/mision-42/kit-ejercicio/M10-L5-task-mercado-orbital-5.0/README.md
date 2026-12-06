@@ -9,7 +9,7 @@
 
 <div align="center">
 
-<img src="assets/nova-nave.gif" width="420" alt="Nova mira la nave que vas a armar en el hangar">
+<img src="assets/nova-motor.gif" width="380" alt="Nova arreglando el motor de iones mientras Kuma alumbra">
 
 </div>
 
