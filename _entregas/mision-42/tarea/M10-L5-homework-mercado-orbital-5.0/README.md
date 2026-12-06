@@ -29,6 +29,7 @@ Usas lo de esta semana (`createContext`, `Provider`, `useContext`) y repites lo 
 - 🧱 `NaveContext` ya existe y guarda tu nave. En esta tarea creas un segundo contexto: `TemaContext`.
 - 🪟 `main.jsx` queda con los dos Provider uno dentro del otro: `BrowserRouter`, `NaveProvider`, `TemaProvider` y `App`.
 - 🎨 El tema cambia una **variable CSS** (`--color-acento`). Todo lo que use esa variable cambia de color solo.
+- 🌐 Las piezas del Constructor vienen de la API de Vercel: <https://mercado-orbital-api.vercel.app> (código y documentación en [mercado-orbital-api](https://github.com/Chinyiskan/mercado-orbital-api)). La URL está en `src/config.js`. Si no responde, cambia esa línea por `export const URL_API = "";` y el proyecto lee `public/piezas.json` y `public/img/piezas/`.
 - 📴 Nada de CDN: ni Google Fonts ni librerías de CSS. Todo se hace con tu CSS y fuentes que ya están en el computador.
 
 ## 🏅 Puntos

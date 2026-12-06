@@ -28,6 +28,12 @@ Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos 
 - 🎮 El juego ya viene armado: un visor 3D (three.js) donde las cinco piezas se juntan en una sola nave, con cámara que gira, arrastrar y soltar, ponerle nombre y guardarla en el navegador. Está en `src/kit/`, `ZonaSoltar.jsx`, `GuardarNave.jsx` y `NaveGuardada.jsx`, marcado como código del kit. No lo tocas: todo eso se enciende solo cuando conectas el contexto.
 - 🔁 Lo que viste en la teoría: `createContext`, `Provider`, `value` y `useContext`.
 
+### 🌐 API de piezas
+
+Las piezas vienen de una API propia publicada en Vercel: <https://mercado-orbital-api.vercel.app> (documentación y código en [mercado-orbital-api](https://github.com/Chinyiskan/mercado-orbital-api)). La URL ya está puesta en `src/config.js`, así que no tienes que tocar nada.
+
+Si la API no responde o no tienes internet, cambia la línea de `src/config.js` por `export const URL_API = "";`. Así el proyecto lee `public/piezas.json` y `public/img/piezas/`, que vienen en esta misma carpeta. Cuando vuelva la conexión, regresa a la URL de Vercel.
+
 ### 📦 La carpeta de piezas
 
 Las piezas viven en `public/piezas.json` (los datos) y `public/img/piezas/` (las imágenes). Son 15: una por cada combinación de categoría y clase.
