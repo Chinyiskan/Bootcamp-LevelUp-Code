@@ -7,6 +7,13 @@
 ![Concepto](https://img.shields.io/badge/Concepto-Context%20API-8b5cf6?style=for-the-badge)
 ![Gestor](https://img.shields.io/badge/Gestor-pnpm-f59e0b?style=for-the-badge)
 
+
+<div align="center">
+
+<img src="assets/nova-celebra.gif" width="300" alt="Nova celebra el cierre del módulo">
+
+</div>
+
 ---
 
 ## 🎯 Misión
@@ -149,6 +156,17 @@ Un esqueleto de `:focus-visible` por si no lo recuerdas:
 ### 🟥 Ticket 6 · Tu sección nueva (15 pts)
 
 Inventa una sección nueva para la tienda. El tema lo eliges tú: pilotos, planetas, rutas de viaje, estaciones, mascotas de nave, lo que quieras mientras sirva para la estación. Lo que se califica es que uses lo que ya viste, no el tema.
+
+Si no se te ocurre nada, aquí van ideas. Escoge una o inventa la tuya:
+
+| Idea | Qué lista | Datos que puedes poner |
+| --- | --- | --- |
+| Planetas | Destinos de la estación | nombre, clima, distancia, descripción |
+| Rutas de viaje | Trayectos entre estaciones | origen, destino, duración, precio |
+| Mascotas de nave | Compañeros para el viaje | nombre, especie, habilidad, descripción |
+| Estaciones | Otras estaciones del sector | nombre, sector, servicios, descripción |
+| Misiones | Encargos para los pilotos | título, recompensa, dificultad, descripción |
+| Tu idea | Lo que quieras que sirva para la estación | mínimo 3 datos por elemento |
 
 1. **Datos (2 pts).** Crea `src/data/<tu-tema>.js` que exporte un arreglo con **4 elementos o más**. Cada uno lleva un `id` único (número) y al menos tres datos más: nombre, descripción y alguno más. Si prefieres, puedes dejarlo en `public/` como JSON y leerlo con `fetch`.
 2. **Tarjeta con props (3 pts).** Crea un componente nuevo en `src/components/` (por ejemplo `TarjetaPiloto.jsx`). Recibe el elemento por props y muestra al menos tres datos.

@@ -62,7 +62,7 @@ function Nave({ nave, arrastrando, sombras }) {
         casco: nave.casco && <Casco clase={nave.casco.clase} chasis={dChasis} />,
         motor: nave.motor && <Motor clase={nave.motor.clase} chasis={dChasis} />,
         alas: nave.alas && <Alas clase={nave.alas.clase} chasis={dChasis} />,
-        arma: nave.arma && <Arma clase={nave.arma.clase} />,
+        arma: nave.arma && <Arma clase={nave.arma.clase} chasis={dChasis} />,
     };
 
     return (

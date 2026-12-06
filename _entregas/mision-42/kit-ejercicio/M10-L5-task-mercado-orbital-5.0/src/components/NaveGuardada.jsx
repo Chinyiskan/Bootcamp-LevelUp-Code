@@ -8,7 +8,7 @@ export function totalesDe(piezas) {
     return { ataque: sumar("ataque"), velocidad: sumar("velocidad"), blindaje: sumar("blindaje"), costo: sumar("costo") };
 }
 
-// Miniatura de una nave guardada: usa las mismas posiciones que el plano, a escala chica
+// Miniatura de una nave guardada: las cinco piezas en fila
 function NaveGuardada({ guardada, piezas, onCargar, onBorrar }) {
     const elegidas = SLOTS.map((slot) => piezas.find((p) => p.id === guardada.piezas[slot]));
     const completa = elegidas.every(Boolean);
@@ -17,13 +17,11 @@ function NaveGuardada({ guardada, piezas, onCargar, onBorrar }) {
     return (
         <article className="nave-guardada">
             <div className="miniatura">
-                <div className="slots">
-                    {SLOTS.map((slot, i) => (
-                        <div key={slot} className={`slot slot-${slot}`}>
-                            {elegidas[i] && <img src={`${URL_API}/${elegidas[i].imagen}`} alt="" />}
-                        </div>
-                    ))}
-                </div>
+                {SLOTS.map((slot, i) => (
+                    <div key={slot} className="miniatura-pieza" title={slot}>
+                        {elegidas[i] && <img src={`${URL_API}/${elegidas[i].imagen}`} alt={elegidas[i].nombre} />}
+                    </div>
+                ))}
             </div>
             <h4>{guardada.nombre}</h4>
             <p className="nave-guardada-stats">

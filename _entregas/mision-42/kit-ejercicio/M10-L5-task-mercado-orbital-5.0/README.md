@@ -6,6 +6,13 @@
 ![Concepto](https://img.shields.io/badge/Concepto-Context%20API-8b5cf6?style=for-the-badge)
 ![Gestor](https://img.shields.io/badge/Gestor-pnpm-f59e0b?style=for-the-badge)
 
+
+<div align="center">
+
+<img src="assets/nova-nave.gif" width="420" alt="Nova mira la nave que vas a armar en el hangar">
+
+</div>
+
 ---
 
 ## 🎯 Misión
@@ -17,7 +24,7 @@ Tu trabajo: guardar la nave en un **contexto** (`NaveContext`) y hacer que esos 
 ## 🧭 Contexto
 
 - 📍 La página `/taller/constructor` ya viene hecha: pide las piezas a la API y maneja cargando, error y éxito, igual que `PaginaProducto`.
-- 🧩 Ahora mismo los botones no hacen nada, el plano está vacío y los stats marcan 0.
+- 🧩 Ahora mismo los botones no hacen nada, la lista de la nave dice Vacío y los stats marcan 0.
 - 🎮 El juego ya viene armado: un visor 3D (three.js) donde las cinco piezas se juntan en una sola nave, con cámara que gira, arrastrar y soltar, ponerle nombre y guardarla en el navegador. Está en `src/kit/`, `ZonaSoltar.jsx`, `GuardarNave.jsx` y `NaveGuardada.jsx`, marcado como código del kit. No lo tocas: todo eso se enciende solo cuando conectas el contexto.
 - 🔁 Lo que viste en la teoría: `createContext`, `Provider`, `value` y `useContext`.
 
@@ -108,12 +115,12 @@ La imagen de cada pieza se llama igual que su `id` (`img/piezas/<id>.webp`). La 
 
 1. Abre `src/components/VistaNave.jsx` y resuelve sus TODO: importa `useContext` y `NaveContext`.
 2. Lee `nave` del contexto y borra la nave de mentira que viene en el esqueleto.
-3. En cada slot, si hay pieza pinta su imagen; si es `null`, deja el texto **Vacío**. Las posiciones del plano ya vienen en el CSS: cada pieza cae sola en su lugar.
+3. En cada fila, si hay pieza muestra su nombre; si es `null`, deja el texto **Vacío**. Los estilos de la lista ya vienen en el CSS.
 
 ✅ **Listo cuando**
-- En la pestaña **Plano 2D** los 5 slots (chasis, casco, motor, alas, arma) dicen **Vacío** al entrar.
-- Al elegir una pieza, su imagen aparece en su sitio del plano, y las cinco juntas forman una sola nave (el visor 3D la muestra desde el Ticket 2; el plano 2D es tu Ticket 3).
-- Arrastrar una pieza al plano funciona igual que tocarla.
+- Debajo del visor, la lista **Tu nave** tiene 5 filas (chasis, casco, motor, alas, arma) y todas dicen **Vacío** al entrar.
+- Al elegir una pieza, su nombre aparece en su fila de la lista. El visor 3D arma la nave con las piezas elegidas desde el Ticket 2; la lista es tu Ticket 3.
+- Arrastrar una pieza al visor funciona igual que tocarla.
 - Si eliges otra pieza de la misma categoría, reemplaza a la anterior.
 - Si vas al Catálogo con el menú y vuelves al Constructor con el menú (sin recargar la página), la nave sigue armada. Al recargar con F5 o escribir la dirección se vacía: es normal.
 

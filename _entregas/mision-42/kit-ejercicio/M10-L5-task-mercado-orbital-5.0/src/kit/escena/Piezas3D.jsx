@@ -185,41 +185,53 @@ function Llama({ r, largo, color, nucleo = "#ffffff" }) {
     );
 }
 
+// Collar de conexión: anillo pegado a la cara del chasis. Mismo tamaño que el socket, así casco y motor encajan en cualquier chasis.
+// lado = 1 para el casco (hacia adelante) y -1 para el motor (hacia atrás).
+function Collar({ clase, chasis, lado, color }) {
+    const { ancho: W, alto: H } = CHASIS[chasis];
+    const grosor = 0.12;
+    if (chasis === "exploradora") {
+        return <Revol perfil={[[0, W], [lado * grosor, W]]} lados={8} color={color} metal={0.3} />;
+    }
+    return <Bloque tam={[grosor, H * 2, W * 2]} pos={[lado * grosor / 2, 0, 0]} color={color} bisel={0.03} metal={0.3} />;
+}
+
 function ChasisCombate() {
     const p = PALETA.combate;
     const { largo: L, ancho: W, alto: H } = CHASIS.combate;
+    // Cuña angular: las caras de adelante y de atrás miden exactamente 2W x 2H (el socket)
     const perfil = useMemo(() => {
+        const l = L / 2;
         const f = new THREE.Shape();
-        f.moveTo(-1.5, -0.4); f.lineTo(-1.5, 0.45); f.lineTo(-0.2, 0.5); f.lineTo(1.5, 0.12); f.lineTo(1.5, -0.2); f.lineTo(0.4, -0.42);
+        f.moveTo(-l, -H); f.lineTo(-l, H); f.lineTo(-0.5, H + 0.1); f.lineTo(0.6, H + 0.04); f.lineTo(l, H);
+        f.lineTo(l, -H); f.lineTo(0.5, -H - 0.1); f.lineTo(-0.6, -H - 0.06);
         f.closePath();
-        return new THREE.ExtrudeGeometry(f, { depth: W * 1.4, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 1 });
-    }, [W]);
-        return (
-            <group>
-                <mesh geometry={perfil} position={[0, 0, -W * 0.7]}>
-                    <Mat color={p.cuerpo} metal={0.25} />
-                </mesh>
-                {[-1, 1].map((s) => (
-                    <group key={s}>
-                        <Bloque tam={[L * 0.62, H * 1.5, 0.2]} pos={[-0.2, -0.04, s * (W * 0.7 + 0.12)]} rot={[s * 0.22, 0, 0]} color={p.sombra} bisel={0.05} />
-                        <Bloque tam={[0.7, 0.1, 0.06]} pos={[0.3, 0.14, s * (W * 0.7 + 0.28)]} color={p.acento} emisivo={p.acento} intensidad={0.9} bisel={0.015} />
-                        {[0, 1, 2].map((i) => (
-                            <Bloque key={i} tam={[0.06, 0.26, 0.04]} pos={[-0.7 + i * 0.16, -0.05, s * (W * 0.7 + 0.3)]} color="#ff9a4d" emisivo="#ff7a1a" intensidad={1} bisel={0.01} />
-                        ))}
-                        <mesh position={[-1.55, 0.2, s * 0.3]} rotation={[0, 0, -Math.PI / 2]}>
-                            <coneGeometry args={[0.07, 0.4, 4]} />
-                            <Mat color={p.acento} />
-                        </mesh>
-                    </group>
-                ))}
-                <Bloque tam={[1.2, 0.4, 0.07]} pos={[-0.7, H + 0.2, 0]} rot={[0, 0, 0.3]} color={p.acento} bisel={0.02} />
-                <Bloque tam={[L - 0.7, 0.05, 0.22]} pos={[0.2, H + 0.02, 0]} color={p.acento} emisivo={p.acento} intensidad={0.8} bisel={0.015} />
-                <Bloque tam={[1.5, 0.05, 0.5]} pos={[0.5, -H * 0.9, 0]} color={p.sombra} bisel={0.02} />
-                <Greebles pos={[-0.5, 0.42, 0]} tam={[1.6, 0.4]} n={8} seed={11} color={p.sombra} alto={0.06} />
-                <Luz pos={[1.2, 0.1, W * 0.9]} color={p.llama} r={0.045} halo={0.35} />
-                <Luz pos={[1.2, 0.1, -W * 0.9]} color={p.llama} r={0.045} halo={0.35} />
-            </group>
-        );
+        const g = new THREE.ExtrudeGeometry(f, { depth: W * 2 - 0.1, bevelEnabled: true, bevelSize: 0.05, bevelOffset: -0.05, bevelThickness: 0.05, bevelSegments: 1 });
+        g.translate(0, 0, -(W - 0.05));
+        return g;
+    }, [L, W, H]);
+    return (
+        <group>
+            <mesh geometry={perfil}>
+                <Mat color={p.cuerpo} metal={0.25} />
+            </mesh>
+            {[-1, 1].map((s) => (
+                <group key={s}>
+                    <Bloque tam={[L * 0.62, H * 1.5, 0.08]} pos={[-0.2, -0.02, s * (W + 0.03)]} color={p.sombra} bisel={0.03} />
+                    <Bloque tam={[0.7, 0.08, 0.05]} pos={[0.3, 0.16, s * (W + 0.08)]} color={p.acento} emisivo={p.acento} intensidad={0.9} bisel={0.015} />
+                    {[0, 1, 2].map((i) => (
+                        <Bloque key={i} tam={[0.06, 0.24, 0.04]} pos={[-0.7 + i * 0.16, -0.05, s * (W + 0.07)]} color="#ff9a4d" emisivo="#ff7a1a" intensidad={1} bisel={0.01} />
+                    ))}
+                </group>
+            ))}
+            <Bloque tam={[1.2, 0.34, 0.07]} pos={[-0.7, H + 0.2, 0]} rot={[0, 0, 0.3]} color={p.acento} bisel={0.02} />
+            <Bloque tam={[L - 0.7, 0.05, 0.22]} pos={[0.2, H + 0.07, 0]} color={p.acento} emisivo={p.acento} intensidad={0.8} bisel={0.015} />
+            <Bloque tam={[1.5, 0.05, 0.5]} pos={[0.5, -H - 0.1, 0]} color={p.sombra} bisel={0.02} />
+            <Greebles pos={[-0.5, H + 0.1, 0]} tam={[1.6, 0.4]} n={8} seed={11} color={p.sombra} alto={0.06} />
+            <Luz pos={[1.2, 0.1, W + 0.02]} color={p.llama} r={0.045} halo={0.35} />
+            <Luz pos={[1.2, 0.1, -W - 0.02]} color={p.llama} r={0.045} halo={0.35} />
+        </group>
+    );
 }
 
 
@@ -245,7 +257,7 @@ export function Chasis({ clase }) {
     const { largo: L, ancho: W, alto: H } = CHASIS[clase];
 
     if (clase === "carga") {
-        const postes = [-1.5, -0.5, 0.5, 1.5];
+        const postes = [-1.35, -0.45, 0.45, 1.35];
         return (
             <group>
                 <Bloque tam={[L, H * 2, W * 2]} color={p.cuerpo} bisel={0.09} />
@@ -266,10 +278,10 @@ export function Chasis({ clase }) {
                         ))}
                     </group>
                 ))}
-                <Bloque tam={[L - 0.3, 0.06, 0.14]} pos={[0, H + 0.03, 0.4]} color={p.acento} emisivo={p.acento} intensidad={0.5} bisel={0.02} />
-                <Bloque tam={[L - 0.3, 0.06, 0.14]} pos={[0, H + 0.03, -0.4]} color={p.acento} emisivo={p.acento} intensidad={0.5} bisel={0.02} />
+                <Bloque tam={[L - 0.3, 0.06, 0.14]} pos={[0, H + 0.03, W * 0.6]} color={p.acento} emisivo={p.acento} intensidad={0.5} bisel={0.02} />
+                <Bloque tam={[L - 0.3, 0.06, 0.14]} pos={[0, H + 0.03, -W * 0.6]} color={p.acento} emisivo={p.acento} intensidad={0.5} bisel={0.02} />
                 {[-1, 1].map((s) => [-1, 1].map((t) => <Luz key={`${s}${t}`} pos={[t * (L / 2 - 0.1), H + 0.06, s * (W - 0.1)]} color={p.acento} r={0.06} halo={0.5} />))}
-                <Greebles pos={[0, H + 0.0, 0]} tam={[2.6, 1.0]} n={14} seed={7} color={p.sombra} alto={0.1} />
+                <Greebles pos={[0, H + 0.0, 0]} tam={[2.4, 0.9]} n={12} seed={7} color={p.sombra} alto={0.1} />
             </group>
         );
     }
@@ -278,25 +290,26 @@ export function Chasis({ clase }) {
         return <ChasisCombate />;
     }
     // exploradora: fuselaje fusiforme de ocho caras
-    const casco = [[-1.4, 0.3], [-1.2, 0.42], [-0.6, 0.5], [0.5, 0.5], [1.0, 0.46], [1.4, 0.34]];
+    // Los extremos miden exactamente W (el socket); el vientre se abulta un poco en el medio
+    const casco = [[-1.4, W], [-1.2, W * 1.1], [-0.6, W * 1.15], [0.5, W * 1.15], [1.0, W * 1.1], [1.4, W]];
     return (
         <group>
             <Revol perfil={casco} lados={8} color={p.cuerpo} metal={0.25} />
             {[-0.7, 0.8].map((x) => (
-                <Revol key={x} perfil={[[x - 0.07, 0.5], [x + 0.07, 0.5]]} lados={8} escala={[1, 1.1, 1.1]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
+                <Revol key={x} perfil={[[x - 0.07, W * 1.15], [x + 0.07, W * 1.15]]} lados={8} escala={[1, 1.1, 1.1]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
             ))}
             {[-1, 1].map((s) => (
                 <group key={s}>
-                    <Revol perfil={[[-0.5, 0.12], [0, 0.17], [0.6, 0.09]]} lados={6} pos={[-0.1, -0.15, s * 0.5]} color={p.sombra} />
-                    <Bloque tam={[1.0, 0.04, 0.04]} pos={[0.1, 0.12, s * 0.51]} color={p.acento} emisivo={p.acento} intensidad={0.9} bisel={0.01} />
-                    <Bloque tam={[0.5, 0.2, 0.03]} pos={[-0.2, 0.2, s * 0.5]} color="#cfdbe6" bisel={0.01} />
+                    <Revol perfil={[[-0.5, 0.12], [0, 0.17], [0.6, 0.09]]} lados={6} pos={[-0.1, -0.15, s * W * 1.05]} color={p.sombra} />
+                    <Bloque tam={[1.0, 0.04, 0.04]} pos={[0.1, 0.12, s * W * 1.12]} color={p.acento} emisivo={p.acento} intensidad={0.9} bisel={0.01} />
+                    <Bloque tam={[0.5, 0.2, 0.03]} pos={[-0.2, 0.2, s * W * 1.12]} color="#cfdbe6" bisel={0.01} />
                 </group>
             ))}
-            <Bloque tam={[1.3, 0.34, 0.06]} pos={[-0.5, H * 0.95, 0]} rot={[0, 0, 0.22]} color={p.sombra} bisel={0.02} />
-            <Bloque tam={[1.6, 0.06, 0.3]} pos={[0.1, -H + 0.02, 0]} color={p.sombra} bisel={0.02} />
-            <Remaches pos={[0.25, H - 0.02, 0]} n={5} sep={0.22} color="#7f93a6" />
-            <Greebles pos={[-0.1, H - 0.02, 0]} tam={[1.6, 0.5]} n={9} seed={4} color={p.sombra} />
-            <Luz pos={[0.9, H * 0.7, 0.28]} color={p.acento} r={0.04} halo={0.35} />
+            <Bloque tam={[1.3, 0.34, 0.06]} pos={[-0.5, H * 1.05, 0]} rot={[0, 0, 0.22]} color={p.sombra} bisel={0.02} />
+            <Bloque tam={[1.6, 0.06, 0.3]} pos={[0.1, -H * 1.12, 0]} color={p.sombra} bisel={0.02} />
+            <Remaches pos={[0.25, H * 1.15 - 0.02, 0]} n={5} sep={0.22} color="#7f93a6" />
+            <Greebles pos={[-0.1, H * 1.1, 0]} tam={[1.6, 0.4]} n={9} seed={4} color={p.sombra} />
+            <Luz pos={[0.9, H * 0.7, W * 0.62]} color={p.acento} r={0.04} halo={0.35} />
         </group>
     );
 }
@@ -309,6 +322,7 @@ export function Casco({ clase, chasis }) {
     if (clase === "carga") {
         return (
             <group>
+                <Collar clase={clase} chasis={chasis} lado={1} color={p.sombra} />
                 <Bloque tam={[1.0, H * 1.8, W * 1.8]} pos={[0.5, -H * 0.05, 0]} color={p.cuerpo} bisel={0.09} />
                 <Bloque tam={[0.55, 0.3, W * 1.5]} pos={[0.8, H * 0.78, 0]} rot={[0, 0, -0.5]} color={p.sombra} bisel={0.05} />
                 <Bloque tam={[0.08, H * 0.7, W * 1.35]} pos={[1.03, H * 0.35, 0]} rot={[0, 0, 0.0]} color={p.cristal} emisivo={p.cristal} intensidad={0.4} bisel={0.02} metal={0.95} />
@@ -330,8 +344,9 @@ export function Casco({ clase, chasis }) {
     if (clase === "combate") {
         return (
             <group>
-                <Revol perfil={[[0, W * 1.0], [0.5, W * 0.85], [1.4, W * 0.4], [2.1, 0.04]]} lados={4} rot={[Math.PI / 4, 0, 0]} escala={[1, 0.7, 1.2]} color={p.cuerpo} metal={0.25} />
-                <mesh position={[0.7, H * 0.7, 0]} scale={[1.7, 0.55, 0.8]}>
+                <Collar clase={clase} chasis={chasis} lado={1} color={p.sombra} />
+                <Revol perfil={[[0.05, W * 1.0], [0.5, W * 0.85], [1.4, W * 0.4], [2.1, 0.04]]} lados={4} rot={[Math.PI / 4, 0, 0]} escala={[1, H / W, 1]} color={p.cuerpo} metal={0.25} />
+                <mesh position={[0.7, H * 0.6, 0]} scale={[1.7, 0.55, 0.8]}>
                     <icosahedronGeometry args={[0.4, 1]} />
                     <Mat color={p.cristal} emisivo="#8d5cff" intensidad={0.5} metal={0.95} rug={0.06} liso />
                 </mesh>
@@ -356,13 +371,14 @@ export function Casco({ clase, chasis }) {
 
     return (
         <group>
-            <Revol perfil={[[0, W * 1.0], [0.4, W * 0.9], [1.0, W * 0.55], [1.6, W * 0.2], [1.95, 0.03]]} lados={8} color={p.cuerpo} metal={0.25} />
-            <Cupula pos={[0.5, H * 0.72, 0]} tam={[1.7, 0.75, 0.95]} r={0.34} color={p.cristal} aro="#c4d4e2" />
-            <Revol perfil={[[0.06, W * 1.0 + 0.04], [0.22, W * 1.0 + 0.04]]} lados={8} escala={[1, 1.05, 1.05]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
+            <Collar clase={clase} chasis={chasis} lado={1} color={p.sombra} />
+            <Revol perfil={[[0.05, W * 1.0], [0.4, W * 0.9], [1.0, W * 0.55], [1.6, W * 0.2], [1.95, 0.03]]} lados={8} escala={[1, H / W, 1]} color={p.cuerpo} metal={0.25} />
+            <Cupula pos={[0.5, H * 0.66, 0]} tam={[1.7, 0.75, 0.95]} r={W * 0.75} color={p.cristal} aro="#c4d4e2" />
+            <Revol perfil={[[0.14, W * 0.97], [0.28, W * 0.93]]} lados={8} escala={[1, H / W, 1]} color={p.acento} emisivo={p.acento} intensidad={0.8} />
             {[-1, 1].map((s) => (
                 <group key={s}>
-                    <Bloque tam={[0.5, 0.03, 0.2]} pos={[0.9, 0.0, s * 0.42]} rot={[0, s * -0.35, 0]} color="#cfdbe6" bisel={0.01} />
-                    <Luz pos={[0.8, 0.12, s * 0.38]} color={p.acento} r={0.035} halo={0.3} />
+                    <Bloque tam={[0.5, 0.03, 0.2]} pos={[0.9, 0.0, s * W * 0.8]} rot={[0, s * -0.35, 0]} color="#cfdbe6" bisel={0.01} />
+                    <Luz pos={[0.8, 0.12, s * W * 0.72]} color={p.acento} r={0.035} halo={0.3} />
                 </group>
             ))}
             <Luz pos={[1.95, 0, 0]} color={p.llama} r={0.04} halo={0.45} />
@@ -391,12 +407,14 @@ export function Motor({ clase, chasis }) {
     const { ancho: W, alto: H } = CHASIS[chasis];
 
     if (clase === "carga") {
+        const r = W * 0.36;
         return (
             <group>
-                <Bloque tam={[0.3, H * 1.9, W * 1.9]} pos={[-0.15, 0, 0]} color={p.sombra} bisel={0.06} />
-                <Bloque tam={[0.5, 0.1, W * 1.5]} pos={[-0.2, H * 0.7, 0]} color="#2b3441" bisel={0.02} />
-                <Tobera r={0.36} l={0.8} z={W * 0.5} p={p} llama={1.3} />
-                <Tobera r={0.36} l={0.8} z={-W * 0.5} p={p} llama={1.3} />
+                <Collar clase={clase} chasis={chasis} lado={-1} color={p.sombra} />
+                <Bloque tam={[0.3, H * 1.9, W * 1.9]} pos={[-0.27, 0, 0]} color={p.sombra} bisel={0.06} />
+                <Bloque tam={[0.5, 0.1, W * 1.5]} pos={[-0.3, H * 0.9, 0]} color="#2b3441" bisel={0.02} />
+                <Tobera r={r} l={0.8} z={W * 0.5} p={p} llama={1.3} />
+                <Tobera r={r} l={0.8} z={-W * 0.5} p={p} llama={1.3} />
                 {[-1, 1].map((s) => (
                     <Bloque key={s} tam={[0.5, 0.1, 0.1]} pos={[-0.3, -H * 0.75, s * W * 0.5]} color={p.acento} emisivo={p.acento} intensidad={0.5} bisel={0.02} />
                 ))}
@@ -406,22 +424,24 @@ export function Motor({ clase, chasis }) {
     if (clase === "combate") {
         return (
             <group>
-                <Bloque tam={[0.3, H * 2, W * 1.7]} pos={[-0.15, 0, 0]} color={p.sombra} bisel={0.05} />
-                <Tobera r={0.2} l={0.75} y={0.03} z={W * 0.58} p={p} llama={1.5} />
-                <Tobera r={0.2} l={0.75} y={0.03} z={-W * 0.58} p={p} llama={1.5} />
-                <Tobera r={0.25} l={0.9} y={H * 0.7} z={0} p={p} llama={1.8} />
+                <Collar clase={clase} chasis={chasis} lado={-1} color={p.sombra} />
+                <Bloque tam={[0.3, H * 1.9, W * 1.8]} pos={[-0.27, 0, 0]} color={p.sombra} bisel={0.05} />
+                <Tobera r={W * 0.38} l={0.75} y={-H * 0.15} z={W * 0.5} p={p} llama={1.5} />
+                <Tobera r={W * 0.38} l={0.75} y={-H * 0.15} z={-W * 0.5} p={p} llama={1.5} />
+                <Tobera r={W * 0.3} l={0.9} y={H * 0.5} z={0} p={p} llama={1.8} />
                 {[-1, 1].map((s) => (
-                    <Bloque key={s} tam={[0.7, 0.04, 0.3]} pos={[-0.4, -H * 0.8, s * 0.35]} rot={[s * 0.3, 0, 0]} color={p.acento} bisel={0.01} />
+                    <Bloque key={s} tam={[0.7, 0.04, 0.3]} pos={[-0.4, -H * 0.8, s * W * 0.7]} rot={[s * 0.3, 0, 0]} color={p.acento} bisel={0.01} />
                 ))}
             </group>
         );
     }
     return (
         <group>
-            <Revol perfil={[[0, W * 0.85], [-0.2, W * 0.7]]} lados={8} color={p.sombra} />
-            <Tobera r={W * 0.62} l={0.8} p={p} llama={1.2} />
+            <Collar clase={clase} chasis={chasis} lado={-1} color={p.sombra} />
+            <Revol perfil={[[-0.1, W * 0.9], [-0.3, W * 0.72]]} lados={8} escala={[1, H / W, 1]} color={p.sombra} />
+            <Tobera r={W * 0.6} l={0.8} y={0} p={p} llama={1.2} />
             {[-1, 1].map((s) => (
-                <Bloque key={s} tam={[0.5, 0.04, 0.3]} pos={[-0.25, 0, s * W * 0.9]} rot={[s * 0.5, 0, 0]} color={p.cuerpo} bisel={0.01} />
+                <Bloque key={s} tam={[0.5, 0.04, 0.3]} pos={[-0.3, 0, s * W * 0.95]} rot={[s * 0.5, 0, 0]} color={p.cuerpo} bisel={0.01} />
             ))}
         </group>
     );
@@ -503,9 +523,18 @@ export function Alas({ clase, chasis }) {
 }
 
 // ---------- ARMA: va encima del chasis y apunta hacia +X ----------
-export function Arma({ clase }) {
+export function Arma({ clase, chasis }) {
     const p = PALETA[clase];
+    // La torreta se escala con el ancho del chasis: ni gigante sobre uno fino ni diminuta sobre uno ancho
+    const k = CHASIS[chasis].ancho / 0.52;
+    return (
+        <group scale={k}>
+            <ArmaModelo clase={clase} p={p} />
+        </group>
+    );
+}
 
+function ArmaModelo({ clase, p }) {
     if (clase === "carga") {
         return (
             <group>

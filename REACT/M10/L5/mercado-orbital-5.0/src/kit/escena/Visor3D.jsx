@@ -1,5 +1,5 @@
 // CÓDIGO DEL KIT: no es parte de los tickets, no hace falta tocarlo.
-// Visor de la nave: 3D con cámara orbital y, si el equipo no soporta WebGL, el plano 2D (VistaNave).
+// Visor de la nave: 3D con cámara orbital. Si el equipo no soporta WebGL, avisa y la lista de VistaNave sigue mostrando la nave.
 // La escena 3D se carga en diferido: no pesa hasta que se abre el Constructor.
 import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { useNaveKit } from "../useNaveKit.js";
@@ -15,7 +15,7 @@ function hayWebGL() {
     }
 }
 
-// Si la escena falla al pintar, se cae al plano 2D en vez de dejar la página en blanco
+// Si la escena falla al pintar, se muestra un aviso en vez de dejar la página en blanco
 class RespaldoSiFalla extends Component {
     state = { fallo: false };
     static getDerivedStateFromError() {
@@ -29,10 +29,9 @@ class RespaldoSiFalla extends Component {
     }
 }
 
-function Visor3D({ plano }) {
+function Visor3D() {
     const { nave } = useNaveKit();
     const [soporta, setSoporta] = useState(hayWebGL);
-    const [vista, setVista] = useState("3d");
     const [arrastrando, setArrastrando] = useState("");
     const [calidad, setCalidad] = useState("auto");
 
@@ -44,21 +43,13 @@ function Visor3D({ plano }) {
         return () => observador.disconnect();
     }, []);
 
-    const en3d = soporta && vista === "3d";
-
     return (
         <div className="visor">
             <div className="visor-cabecera">
-                <h3>{en3d ? "Visor 3D" : "Plano de la nave"}</h3>
-                {soporta && (
-                    <div className="visor-pestanas" role="group" aria-label="Tipo de vista">
-                        <button className={vista === "3d" ? "activa" : ""} onClick={() => setVista("3d")}>3D</button>
-                        <button className={vista === "2d" ? "activa" : ""} onClick={() => setVista("2d")}>Plano 2D</button>
-                    </div>
-                )}
+                <h3>Visor 3D</h3>
             </div>
 
-            {en3d ? (
+            {soporta ? (
                 <div className="visor-3d">
                     <RespaldoSiFalla alFallar={() => setSoporta(false)}>
                         <Suspense fallback={<p className="visor-cargando">Preparando el visor...</p>}>
@@ -77,9 +68,8 @@ function Visor3D({ plano }) {
                     <p className="visor-ayuda">Arrastra para girar · rueda para acercar</p>
                 </div>
             ) : (
-                plano
+                <p className="visor-sin3d">Tu equipo no soporta 3D. La lista de piezas de abajo sigue mostrando tu nave.</p>
             )}
-            {!soporta && <p className="visor-ayuda">Tu equipo no soporta 3D: se muestra el plano 2D.</p>}
         </div>
     );
 }

@@ -5,7 +5,7 @@
     color: #8fb3c9;
 }
 
-/* Tres hijos: selector a la izquierda, plano y stats a la derecha */
+/* Tres hijos: selector a la izquierda, visor y stats a la derecha */
 .constructor-rejilla {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -91,119 +91,62 @@
     font-size: 0.72rem;
 }
 
-/* Plano de la nave: las cinco piezas se apilan en un mismo escenario, cada una en su posición */
-.slots {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    background:
-        radial-gradient(circle at 50% 55%, #12304a 0%, #091422 70%),
-        #091422;
-    overflow: hidden;
-}
-
-.slot {
-    position: absolute;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Lista de la nave (VistaNave): una fila por slot */
+.columna-nave .vista-nave {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid #1f4d6b;
     border-radius: 14px;
+    background: #0c1a2b;
 }
 
-.slot img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
+.lista-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.slot-motor  { left: 4%;  top: 34%; width: 28%; z-index: 1; }
-.slot-chasis { left: 27%; top: 33%; width: 34%; z-index: 2; }
-.slot-casco  { left: 55%; top: 34%; width: 30%; z-index: 3; }
-.slot-alas   { left: 29%; top: 23%; width: 30%; z-index: 4; }
-.slot-arma   { left: 33%; top: 12%; width: 22%; z-index: 5; }
+.lista-slots li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #1f4d6b;
+    background: #0f2236;
+}
 
-.slot-nombre {
-    position: absolute;
-    top: 6px;
-    left: 10px;
-    font-size: 0.72rem;
+.lista-slots .slot-nombre {
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     color: #8fb3c9;
 }
 
-/* Hueco vacío: marca dónde va la pieza */
-.slot-vacio {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 2px;
-    width: 100%;
-    height: 100%;
-    border: 2px dashed #2a6288;
-    border-radius: 14px;
-    color: #5b8aa8;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* Nombre del hueco encima de "Vacío" */
-.slot-chasis .slot-vacio::before { content: "chasis"; font-weight: 700; }
-.slot-casco .slot-vacio::before { content: "casco"; font-weight: 700; }
-.slot-motor .slot-vacio::before { content: "motor"; font-weight: 700; }
-.slot-alas .slot-vacio::before { content: "alas"; font-weight: 700; }
-.slot-arma .slot-vacio::before { content: "arma"; font-weight: 700; }
-
-/* Mientras se arrastra una pieza, su hueco se ilumina */
-body[data-arrastrando="chasis"] .slot-chasis .slot-vacio,
-body[data-arrastrando="casco"] .slot-casco .slot-vacio,
-body[data-arrastrando="motor"] .slot-motor .slot-vacio,
-body[data-arrastrando="alas"] .slot-alas .slot-vacio,
-body[data-arrastrando="arma"] .slot-arma .slot-vacio {
-    border-color: #61dafb;
-    background: rgba(97, 218, 251, 0.18);
+.lista-slots .slot-pieza {
+    font-size: 0.88rem;
+    font-weight: 600;
     color: #e6f6ff;
 }
 
-body[data-arrastrando="chasis"] .slot-chasis img,
-body[data-arrastrando="casco"] .slot-casco img,
-body[data-arrastrando="motor"] .slot-motor img,
-body[data-arrastrando="alas"] .slot-alas img,
-body[data-arrastrando="arma"] .slot-arma img {
-    filter: drop-shadow(0 0 10px #61dafb);
-}
+.lista-slots .slot-hueco { border-style: dashed; border-color: #2a6288; }
+.lista-slots .slot-hueco .slot-pieza { font-weight: 400; color: #5b8aa8; }
 
-.zona-soltar.sobre .slots {
-    outline: 2px solid #61dafb;
-    box-shadow: 0 0 24px rgba(97, 218, 251, 0.35);
-}
-
-/* La pieza recién colocada encaja con un pequeño rebote */
-@keyframes encaja {
-    0%   { transform: scale(1.25); opacity: 0; }
-    60%  { transform: scale(0.95); opacity: 1; }
-    100% { transform: scale(1); }
-}
-
-.zona-soltar[data-nuevo="chasis"] .slot-chasis img,
-.zona-soltar[data-nuevo="casco"] .slot-casco img,
-.zona-soltar[data-nuevo="motor"] .slot-motor img,
-.zona-soltar[data-nuevo="alas"] .slot-alas img,
-.zona-soltar[data-nuevo="arma"] .slot-arma img {
-    animation: encaja 0.45s ease-out;
+/* Mientras se arrastra una pieza, su fila se ilumina */
+body[data-arrastrando="chasis"] .lista-slots li:nth-child(1),
+body[data-arrastrando="casco"] .lista-slots li:nth-child(2),
+body[data-arrastrando="motor"] .lista-slots li:nth-child(3),
+body[data-arrastrando="alas"] .lista-slots li:nth-child(4),
+body[data-arrastrando="arma"] .lista-slots li:nth-child(5) {
+    border-color: #61dafb;
+    background: rgba(97, 218, 251, 0.16);
 }
 
 .boton-pieza[draggable="true"] { cursor: grab; }
 .boton-pieza[draggable="true"]:active { cursor: grabbing; }
-
-@media (prefers-reduced-motion: reduce) {
-    .zona-soltar[data-nuevo] .slot img { animation: none; }
-}
 
 /* Guardar la nave */
 .guardar-nave {
@@ -276,8 +219,26 @@ body[data-arrastrando="arma"] .slot-arma img {
     background: #0c1a2b;
 }
 
-.nave-guardada .miniatura .slots {
+.miniatura {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 6px;
     border-radius: 8px;
+    background: #091422;
+}
+
+.miniatura-pieza {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: #0f2236;
+}
+
+.miniatura-pieza img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .nave-guardada h4 {
@@ -370,24 +331,6 @@ a.boton-constructor:hover {
 
 .visor-cabecera h3 { margin: 0; color: #9fe6ff; }
 
-.visor-pestanas { display: flex; gap: 4px; }
-
-.visor-pestanas button {
-    padding: 4px 12px;
-    border: 1px solid #1f4d6b;
-    border-radius: 8px;
-    background: transparent;
-    color: #8fb3c9;
-    cursor: pointer;
-    font-size: 0.8rem;
-}
-
-.visor-pestanas button.activa {
-    border-color: #61dafb;
-    background: #0f2a44;
-    color: #e6f6ff;
-}
-
 .visor-3d {
     position: relative;
     width: 100%;
@@ -429,8 +372,13 @@ a.boton-constructor:hover {
     box-shadow: 0 0 24px rgba(97, 218, 251, 0.35);
 }
 
-.visor .vista-nave { padding: 0; border: 0; background: none; }
-.visor .vista-nave h3 { display: none; }
+.visor-sin3d {
+    padding: 28px 16px;
+    border-radius: 12px;
+    background: #060f1b;
+    color: #8fb3c9;
+    text-align: center;
+}
 
 .visor-calidad {
     position: absolute;

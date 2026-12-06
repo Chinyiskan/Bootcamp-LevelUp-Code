@@ -1,5 +1,5 @@
 // CÓDIGO DEL KIT: no es parte de los tickets, no hace falta tocarlo.
-// Rodea a VistaNave. Al soltar una pieza arrastrada llama a elegirPieza, igual que el clic del Ticket 2.
+// Rodea al visor 3D. Al soltar una pieza arrastrada llama a elegirPieza, igual que el clic del Ticket 2.
 import { useState, useEffect, useRef } from "react";
 import { useNaveKit } from "../kit/useNaveKit.js";
 import { terminarArrastre } from "../kit/arrastre.js";

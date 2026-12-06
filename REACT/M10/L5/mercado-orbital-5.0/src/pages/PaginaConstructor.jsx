@@ -70,14 +70,15 @@ function PaginaConstructor() {
     return (
         <section className="constructor">
             <h2 className="titulo-pagina">Constructor de naves</h2>
-            <p className="constructor-intro">Elige una pieza por categoría. Arrástrala al plano o tócala, y la nave se arma pieza por pieza.</p>
+            <p className="constructor-intro">Elige una pieza por categoría. Arrástrala al visor o tócala, y la nave se arma pieza por pieza.</p>
 
             <div className="constructor-rejilla">
                 <SelectorPiezas piezas={piezas} />
                 <div className="columna-nave">
                     <ZonaSoltar piezas={piezas}>
-                        <Visor3D plano={<VistaNave />} />
+                        <Visor3D />
                     </ZonaSoltar>
+                    <VistaNave />
                     <GuardarNave onGuardar={(nombre, nave) => setGuardadas(guardarNave(nombre, nave))} />
                 </div>
                 <PanelStats />

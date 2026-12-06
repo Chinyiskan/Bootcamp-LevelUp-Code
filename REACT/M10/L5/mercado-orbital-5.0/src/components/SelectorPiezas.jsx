@@ -7,7 +7,7 @@ import { iniciarArrastre, terminarArrastre } from "../kit/arrastre.js";
 
 const CATEGORIAS = ["chasis", "casco", "motor", "alas", "arma"];
 
-// Lista las piezas agrupadas por categoría. Al tocar una, la manda a la nave (también se pueden arrastrar al plano: eso ya viene hecho).
+// Lista las piezas agrupadas por categoría. Al tocar una, la manda a la nave (también se pueden arrastrar al visor: eso ya viene hecho).
 function SelectorPiezas({ piezas }) {
     // ===== INICIO · Solución Clase, Ticket 2 =====
     const { elegirPieza } = useContext(NaveContext);
