@@ -1,0 +1,121 @@
+:root {
+    --fondo: #08111f;
+    --panel: #0f1c30;
+    --panel-2: #14263f;
+    --borde: #243b5c;
+    --texto: #e6eefb;
+    --texto-suave: #9db0cc;
+    --acento: #4fd1c5;
+    --comun: #7f95b5;
+    --rara: #a78bfa;
+    --legendaria: #fbbf24;
+    --peligro: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -10%, #12304f 0%, var(--fondo) 60%) fixed;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+/* Encabezado */
+.encabezado { text-align: center; padding: 1.5rem 0 1.75rem; }
+.ceja { margin: 0; letter-spacing: .18em; text-transform: uppercase; font-size: .75rem; color: var(--acento); }
+.encabezado h1 { margin: .25rem 0 .5rem; font-size: clamp(1.8rem, 6vw, 2.8rem); letter-spacing: .02em; }
+.subtitulo { margin: 0 auto; max-width: 34rem; color: var(--texto-suave); }
+.total { display: inline-block; margin: 1rem 0 0; padding: .3rem .9rem; border: 1px solid var(--borde); border-radius: 999px; color: var(--texto-suave); font-size: .9rem; }
+.total-numero { color: var(--acento); font-weight: 700; }
+
+/* Rejilla de fichas: una columna en celular, más columnas si hay espacio */
+.catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+
+.ficha {
+    display: flex; flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--comun);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.ficha:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
+.ficha.rareza-rara { border-top-color: var(--rara); }
+.ficha.rareza-legendaria { border-top-color: var(--legendaria); box-shadow: 0 0 0 1px rgba(251, 191, 36, .25); }
+
+.ficha-imagen {
+    position: relative; height: 150px;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, var(--panel-2), #0b1626);
+    color: var(--texto-suave);
+}
+.ficha-imagen.tipo-especie { color: #5eead4; }
+.ficha-imagen.tipo-mineral { color: #93c5fd; }
+.ficha-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.icono-tipo { width: 64px; height: 64px; opacity: .85; }
+.ficha-tipo {
+    position: absolute; top: .6rem; left: .6rem;
+    padding: .1rem .55rem; border-radius: 999px;
+    background: rgba(8, 17, 31, .8); border: 1px solid var(--borde);
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto);
+}
+
+.ficha-cuerpo { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.ficha-cuerpo h3 { margin: 0; font-size: 1.1rem; }
+.ficha-zona { margin: 0; font-size: .8rem; color: var(--acento); }
+.ficha-descripcion { margin: .25rem 0 .5rem; font-size: .9rem; color: var(--texto-suave); flex: 1; }
+.ficha-datos { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+
+.insignia-rareza { font-size: .75rem; font-weight: 600; color: var(--comun); border: 1px solid currentColor; border-radius: 6px; padding: .05rem .5rem; }
+.rareza-rara .insignia-rareza { color: var(--rara); }
+.rareza-legendaria .insignia-rareza { color: var(--legendaria); }
+
+.peligro { display: inline-flex; gap: 3px; }
+.pip { width: 10px; height: 10px; border-radius: 2px; background: #22364f; }
+.pip.activo { background: var(--peligro); }
+
+/* Estados */
+.estado {
+    display: grid; justify-items: center; gap: .35rem;
+    max-width: 28rem; margin: 2rem auto; padding: 2rem 1.5rem;
+    background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; text-align: center;
+}
+.estado-titulo { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.estado-detalle { margin: 0; color: var(--texto-suave); font-size: .9rem; }
+.icono-estado { color: var(--texto-suave); }
+.error-atlas .icono-estado { color: var(--peligro); }
+.anillo {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 4px solid var(--borde); border-top-color: var(--acento);
+    animation: girar 0.9s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.boton-reintentar {
+    margin-top: .6rem; padding: .55rem 1.2rem;
+    background: var(--acento); color: #04201d; font-weight: 700;
+    border: 0; border-radius: 8px; cursor: pointer; font-size: .95rem;
+}
+.boton-reintentar:hover { filter: brightness(1.1); }
+.boton-reintentar:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+    .catalogo { grid-template-columns: 1fr; }
+    .ficha-imagen { height: 130px; }
+}
+
+/* ===== INICIO · L1, Tarea, Ticket 3 ===== */
+.zonas { margin-top: 3rem; }
+.zonas h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+.rejilla-zonas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.tarjeta-zona { background: var(--panel); border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: 12px; padding: 1rem; }
+.tarjeta-zona h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.zona-clima { margin: 0 0 .5rem; font-size: .8rem; color: var(--acento); }
+.zona-descripcion { margin: 0; font-size: .9rem; color: var(--texto-suave); }
+@media (max-width: 480px) { .rejilla-zonas { grid-template-columns: 1fr; } }
+/* ===== FIN · L1, Tarea, Ticket 3 ===== */
